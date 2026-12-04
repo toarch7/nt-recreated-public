@@ -2,10 +2,10 @@
   "$GMSprite": "v2",
   "%Name": "sprStrongSpiritRefill",
   "bboxMode": 0,
-  "bbox_bottom": 27,
+  "bbox_bottom": 32,
   "bbox_left": 0,
-  "bbox_right": 29,
-  "bbox_top": 0,
+  "bbox_right": 42,
+  "bbox_top": 13,
   "collisionKind": 1,
   "collisionTolerance": 0,
   "DynamicTexturePage": false,
@@ -14,92 +14,85 @@
   "frames": [
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "f8e555ef-d514-478d-bae2-28fbd9aab598",
-      "name": "f8e555ef-d514-478d-bae2-28fbd9aab598",
+      "%Name": "27048124-8248-4268-9c06-8c89d135c47b",
+      "name": "27048124-8248-4268-9c06-8c89d135c47b",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "adb91c89-6f3e-464a-a35b-efe7b9989ff5",
-      "name": "adb91c89-6f3e-464a-a35b-efe7b9989ff5",
+      "%Name": "3aea9142-6e30-4d0b-9845-966366f7697b",
+      "name": "3aea9142-6e30-4d0b-9845-966366f7697b",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "ea3b1540-bd8a-4db0-880d-317873190ac8",
-      "name": "ea3b1540-bd8a-4db0-880d-317873190ac8",
+      "%Name": "57fe1e6e-b424-4846-b1e4-027cbc8c50ef",
+      "name": "57fe1e6e-b424-4846-b1e4-027cbc8c50ef",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "a5b21bdb-56a5-4922-adcf-78a618a79065",
-      "name": "a5b21bdb-56a5-4922-adcf-78a618a79065",
+      "%Name": "10f4880d-87a0-4c14-9baf-a6b42a18b6ba",
+      "name": "10f4880d-87a0-4c14-9baf-a6b42a18b6ba",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "366d9833-3767-4858-bcdc-a0ea46dfb2ea",
-      "name": "366d9833-3767-4858-bcdc-a0ea46dfb2ea",
+      "%Name": "48ffb111-bc43-4aa9-b1c9-75daf51b018d",
+      "name": "48ffb111-bc43-4aa9-b1c9-75daf51b018d",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "7adc19f7-48dd-4195-a77f-fd3d88dbdb81",
-      "name": "7adc19f7-48dd-4195-a77f-fd3d88dbdb81",
+      "%Name": "21ecf9ff-c951-4935-b4a6-75c84673b00c",
+      "name": "21ecf9ff-c951-4935-b4a6-75c84673b00c",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "f6b1bb3b-b144-4366-b55d-2c26dc9d4f2c",
-      "name": "f6b1bb3b-b144-4366-b55d-2c26dc9d4f2c",
+      "%Name": "6ccd0fac-a0bc-4ee3-b444-c85d920e3012",
+      "name": "6ccd0fac-a0bc-4ee3-b444-c85d920e3012",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "88330aa7-91b2-40d4-88f9-0db140e39be2",
-      "name": "88330aa7-91b2-40d4-88f9-0db140e39be2",
+      "%Name": "9c4a2471-4e42-4cc4-bdf2-e9d8347e9008",
+      "name": "9c4a2471-4e42-4cc4-bdf2-e9d8347e9008",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "e7403985-bd1e-4257-98c6-7c726113a2ad",
-      "name": "e7403985-bd1e-4257-98c6-7c726113a2ad",
+      "%Name": "7f10be88-a6bb-40c7-a6d1-53ea4efaff60",
+      "name": "7f10be88-a6bb-40c7-a6d1-53ea4efaff60",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "91033436-85b8-4c36-8b74-262ffbabcf1f",
-      "name": "91033436-85b8-4c36-8b74-262ffbabcf1f",
+      "%Name": "e5cff205-b8cf-41c1-9753-3ec879a1bd63",
+      "name": "e5cff205-b8cf-41c1-9753-3ec879a1bd63",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "40b694c5-bfc8-4e41-a526-40f45387f0fb",
-      "name": "40b694c5-bfc8-4e41-a526-40f45387f0fb",
+      "%Name": "61e064eb-c71a-414d-acbe-e904585b3ae6",
+      "name": "61e064eb-c71a-414d-acbe-e904585b3ae6",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "bc372346-3250-4ad5-8ef3-c595a70f5029",
-      "name": "bc372346-3250-4ad5-8ef3-c595a70f5029",
-      "resourceType": "GMSpriteFrame",
-      "resourceVersion": "2.0"
-    },
-    {
-      "$GMSpriteFrame": "v1",
-      "%Name": "95aa09aa-6a67-4ee6-b7ae-7d64d3503aa4",
-      "name": "95aa09aa-6a67-4ee6-b7ae-7d64d3503aa4",
+      "%Name": "e03db4ec-40fb-4188-adb1-333e4710d755",
+      "name": "e03db4ec-40fb-4188-adb1-333e4710d755",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     }
@@ -111,11 +104,11 @@
   "layers": [
     {
       "$GMImageLayer": "",
-      "%Name": "8c28f9c5-8a62-4247-b563-3ab125631c3a",
+      "%Name": "deadd0b6-e444-42ea-bd27-223f233d4565",
       "blendMode": 0,
       "displayName": "default",
       "isLocked": false,
-      "name": "8c28f9c5-8a62-4247-b563-3ab125631c3a",
+      "name": "deadd0b6-e444-42ea-bd27-223f233d4565",
       "opacity": 100,
       "resourceType": "GMImageLayer",
       "resourceVersion": "2.0",
@@ -150,7 +143,7 @@
     },
     "eventStubScript": null,
     "eventToFunction": {},
-    "length": 13,
+    "length": 12,
     "lockOrigin": false,
     "moments": {
       "$KeyframeStore<MomentsEventKeyframe>": "",
@@ -186,7 +179,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "f8e555ef-d514-478d-bae2-28fbd9aab598",
+                    "name": "27048124-8248-4268-9c06-8c89d135c47b",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -194,7 +187,7 @@
                 }
               },
               "Disabled": false,
-              "id": "ccd346db-bd1f-4b45-ad74-a1e6cc2be0f6",
+              "id": "814b0c81-28fc-413a-b8f5-a62ee57feee5",
               "IsCreationKey": false,
               "Key": 0,
               "Length": 1,
@@ -208,7 +201,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "adb91c89-6f3e-464a-a35b-efe7b9989ff5",
+                    "name": "3aea9142-6e30-4d0b-9845-966366f7697b",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -216,7 +209,7 @@
                 }
               },
               "Disabled": false,
-              "id": "836718d4-abab-4d09-9620-d1cc93c484a2",
+              "id": "014494e8-233e-4956-a45a-fb9fcf33274e",
               "IsCreationKey": false,
               "Key": 1,
               "Length": 1,
@@ -230,7 +223,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "ea3b1540-bd8a-4db0-880d-317873190ac8",
+                    "name": "57fe1e6e-b424-4846-b1e4-027cbc8c50ef",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -238,7 +231,7 @@
                 }
               },
               "Disabled": false,
-              "id": "25fdd98c-662c-4b8b-b7e6-4bc21caf30dd",
+              "id": "2e73fbf7-1279-4ba0-af34-74424600821f",
               "IsCreationKey": false,
               "Key": 2,
               "Length": 1,
@@ -252,7 +245,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "a5b21bdb-56a5-4922-adcf-78a618a79065",
+                    "name": "10f4880d-87a0-4c14-9baf-a6b42a18b6ba",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -260,7 +253,7 @@
                 }
               },
               "Disabled": false,
-              "id": "ab28feb7-ca3c-4152-9f7a-9865eb536b69",
+              "id": "0cdcc9a9-f3f1-444f-a636-6a2586fbadd6",
               "IsCreationKey": false,
               "Key": 3,
               "Length": 1,
@@ -274,7 +267,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "366d9833-3767-4858-bcdc-a0ea46dfb2ea",
+                    "name": "48ffb111-bc43-4aa9-b1c9-75daf51b018d",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -282,7 +275,7 @@
                 }
               },
               "Disabled": false,
-              "id": "5dbca1eb-9602-45f5-b304-c3b221bc8976",
+              "id": "98959a2d-2372-45dd-a40c-f5ff27cb4181",
               "IsCreationKey": false,
               "Key": 4,
               "Length": 1,
@@ -296,7 +289,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "7adc19f7-48dd-4195-a77f-fd3d88dbdb81",
+                    "name": "21ecf9ff-c951-4935-b4a6-75c84673b00c",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -304,7 +297,7 @@
                 }
               },
               "Disabled": false,
-              "id": "91868371-dbfa-45ef-ba87-8db4ad9d47dd",
+              "id": "53a7f59e-c37a-4121-908f-742e95123d9e",
               "IsCreationKey": false,
               "Key": 5,
               "Length": 1,
@@ -318,7 +311,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "f6b1bb3b-b144-4366-b55d-2c26dc9d4f2c",
+                    "name": "6ccd0fac-a0bc-4ee3-b444-c85d920e3012",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -326,7 +319,7 @@
                 }
               },
               "Disabled": false,
-              "id": "fed8a0c3-969f-4ff7-a2f9-ce8c69fa5b2e",
+              "id": "b0f80b33-4f57-42a6-a694-a18198c7461f",
               "IsCreationKey": false,
               "Key": 6,
               "Length": 1,
@@ -340,7 +333,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "88330aa7-91b2-40d4-88f9-0db140e39be2",
+                    "name": "9c4a2471-4e42-4cc4-bdf2-e9d8347e9008",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -348,7 +341,7 @@
                 }
               },
               "Disabled": false,
-              "id": "e1e3b277-ea5d-4a99-8f16-9e781ba0a31c",
+              "id": "8db976b9-82b9-4838-918c-3bf5452bedfc",
               "IsCreationKey": false,
               "Key": 7,
               "Length": 1,
@@ -362,7 +355,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "e7403985-bd1e-4257-98c6-7c726113a2ad",
+                    "name": "7f10be88-a6bb-40c7-a6d1-53ea4efaff60",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -370,7 +363,7 @@
                 }
               },
               "Disabled": false,
-              "id": "c63a0fd5-83b4-468f-8a4c-0759e460e1a2",
+              "id": "aef2f770-21c7-4c25-8cc3-f03831465fff",
               "IsCreationKey": false,
               "Key": 8,
               "Length": 1,
@@ -384,7 +377,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "91033436-85b8-4c36-8b74-262ffbabcf1f",
+                    "name": "e5cff205-b8cf-41c1-9753-3ec879a1bd63",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -392,7 +385,7 @@
                 }
               },
               "Disabled": false,
-              "id": "b0eab359-66bd-4cba-b66c-15705927ceee",
+              "id": "071a33d2-e8a2-4b52-8b30-bbcca8101d53",
               "IsCreationKey": false,
               "Key": 9,
               "Length": 1,
@@ -406,7 +399,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "40b694c5-bfc8-4e41-a526-40f45387f0fb",
+                    "name": "61e064eb-c71a-414d-acbe-e904585b3ae6",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -414,7 +407,7 @@
                 }
               },
               "Disabled": false,
-              "id": "af9a5197-9c14-4baf-a49f-eed088a15cbf",
+              "id": "e73f45cd-d682-43a8-afd5-36813bcf3e52",
               "IsCreationKey": false,
               "Key": 10,
               "Length": 1,
@@ -428,7 +421,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "bc372346-3250-4ad5-8ef3-c595a70f5029",
+                    "name": "e03db4ec-40fb-4188-adb1-333e4710d755",
                     "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -436,31 +429,9 @@
                 }
               },
               "Disabled": false,
-              "id": "90e97f64-c475-4841-9f7b-7edd36aa5ffb",
+              "id": "9cb7bdcf-cace-46e8-9dae-55870ea816f7",
               "IsCreationKey": false,
               "Key": 11,
-              "Length": 1,
-              "resourceType": "Keyframe<SpriteFrameKeyframe>",
-              "resourceVersion": "2.0",
-              "Stretch": false
-            },
-            {
-              "$Keyframe<SpriteFrameKeyframe>": "",
-              "Channels": {
-                "0": {
-                  "$SpriteFrameKeyframe": "",
-                  "Id": {
-                    "name": "95aa09aa-6a67-4ee6-b7ae-7d64d3503aa4",
-                    "path": "sprites/sprStrongSpiritRefill/sprStrongSpiritRefill.yy"
-                  },
-                  "resourceType": "SpriteFrameKeyframe",
-                  "resourceVersion": "2.0"
-                }
-              },
-              "Disabled": false,
-              "id": "61e11942-a862-4fe2-90a4-07a7b6cf6898",
-              "IsCreationKey": false,
-              "Key": 12,
               "Length": 1,
               "resourceType": "Keyframe<SpriteFrameKeyframe>",
               "resourceVersion": "2.0",
@@ -482,7 +453,7 @@
     ],
     "visibleRange": null,
     "volume": 1,
-    "xorigin": 16,
+    "xorigin": 24,
     "yorigin": 26
   },
   "swatchColours": null,
@@ -493,5 +464,5 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 32
+  "width": 48
 }

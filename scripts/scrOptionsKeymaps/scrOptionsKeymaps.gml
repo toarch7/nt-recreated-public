@@ -1,5 +1,5 @@
 #macro Key global.KeyBindings_val
-#macro vk_tilde 192
+#macro vk_tilde (os_type == os_windows ? 192 : 49)
 
 function scrKeymapsSetup() {
 	Key = {

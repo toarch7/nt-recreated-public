@@ -36,7 +36,7 @@ After that, all the assets will be automatically extracted and copied to the Gam
 Whenever you introduce new base game assets that weren't part of the project before, you must run `npm run regen-ignores`.
 This will update the ignore files and prevent these raw assets from being added to your commit.
 
-<a name="custom-install-footnote"></a>\(*\): You can specify a custom game installation path by using a parameter when executing the installation script (`npm run regen --game-path="/your/path/here/"`)
+<a name="custom-install-footnote"></a>\(*\): You can specify a custom game installation path by using a parameter when executing the installation script (`npm run regen -- --game-path="/your/path/here/"`)
 
 ## Target platforms
 

@@ -22,7 +22,7 @@ function scr_damage_create(_x, _y, _object_index, _struct = undefined) {
 		_team = team
 		_hitid = hitid
 	}
-	else if instance_is(self, hitme) {
+	else if (instance_is(self, hitme)) {
 		_creator = id
 		_team = team
 		_hitid = hitid

@@ -84,7 +84,7 @@ function parseProgramArguments() {
                 disableAllExtractionModes();    
                 regenParameters.extractSprites = true;
                 break;
-            case "--save-dumps":
+            case "--save-dumps": case "--dump":
                 regenParameters.saveResourceDumps = true;
                 break;
         }

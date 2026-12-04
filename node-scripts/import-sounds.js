@@ -12,6 +12,10 @@ const AUDIO_FLAG_IS_COMPRESSED = 0x2;
 const AUDIO_FLAG_IS_DECOMPRESSED_ON_LOAD = 0x3;
 const AUDIO_FLAG_IS_REGULAR = 0x64;
 
+const AUDIOGROUP_DEFAULT = 0;
+const AUDIOGROUP_AMBIENT = 1;
+const AUDIOGROUP_MUSIC = 2;
+
 const gameInstallationDirectory = project.locateSteamLibraryGameAssets("Nuclear Throne");
 
 function processSoundImport(doExtractSounds) {
@@ -32,9 +36,9 @@ function processSoundImport(doExtractSounds) {
             let flags = wad.readUint32(pos += 4);
             let unknown = wad.readRefSTRG(pos += 4);
             let soundPath = wad.readRefSTRG(pos += 4);
-            
+            let audiogroupId = wad.readUint32(pos += 16);
             soundInformation[soundIndex] = {
-                name, flags, soundPath
+                name, flags, soundPath, audiogroupId
             };
         }
         return soundInformation;
@@ -107,12 +111,24 @@ function processSoundImport(doExtractSounds) {
         }
 
         const soundInfo = soundInformation[soundIndex];
-        const isExternal = soundInfo.flags === AUDIO_FLAG_IS_REGULAR;
+
+        // hardcoded to skip extraction of techical audiogroups
+        // u101 introduces separate audiogroups for ambient and music assets
+        // to accomodate for SFX slider. NTM will handle it similarly regardless
+        // if these audiogroups get parsed or not
+        // this is still a potential footgun, though
+        if (soundInfo.audiogroupId != AUDIOGROUP_DEFAULT) continue;
+        
+        const isExternal = !((soundInfo.flags & AUDIO_FLAG_IS_EMBEDDED) || (soundInfo.flags & AUDIO_FLAG_IS_COMPRESSED));
         const soundName = soundInfo.name;
         let soundFileName, bufferInfo;
 
         if (!isExternal) {
             bufferInfo = soundBuffers[soundBufferIndex ++];
+            if (!bufferInfo) {
+                assert.ok(soundBuffers.length > soundBufferIndex, `soundBufferIndex (idx=${soundBufferIndex}) has overrun the soundBuffers (len=${soundBuffers.length}) list.`);
+                assert.ok(false, `Unreachable (idx=${soundBufferIndex}, len=${soundBuffers.length})`);
+            }
             soundFileName = soundName + (bufferInfo.isRIFF ? ".wav" : ".ogg");
         }
         else {
@@ -188,8 +204,8 @@ function processSoundImport(doExtractSounds) {
                 else if (fs.existsSync(externalSoundPathLower)) {
                     fs.copyFileSync(externalSoundPathLower, importingTo);
                 }
-                else assert.ok(false, "Couldn't find external sound file" + externalSoundPath);
-
+                else assert.ok(false, "Couldn't find external sound file" + externalSoundPath + ". Flags: " + soundInfo.flags);
+                
                 continue;
             }
 

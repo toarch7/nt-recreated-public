@@ -10,7 +10,7 @@
   "compression": 0,
   "compressionQuality": 4,
   "conversionMode": 0,
-  "duration": 0.762375,
+  "duration": 0.7573923,
   "exportDir": "",
   "name": "sndHealthChestBig",
   "parent": {

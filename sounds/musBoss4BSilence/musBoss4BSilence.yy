@@ -21,6 +21,6 @@
   "resourceType": "GMSound",
   "resourceVersion": "2.0",
   "sampleRate": 44100,
-  "soundFile": "musBoss4BSilence.wav",
+  "soundFile": "musBoss4BSilence.ogg",
   "volume": 1
 }

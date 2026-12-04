@@ -34,7 +34,7 @@ function scrLanguageTryLoadTTFs() {
 	}
 	
 	if (!global.language_font_bigname_loaded) {
-		var _charset = " .ABCDEFGHIJKLMNOPQRSTUVWXYZ!:'/?¡¿ÁÀÄÂÃȦÆÇÉÈЁÊĞÍÌЇÎÑÓÒÖÔŒŞÚÙÜÛŸßİŚĄĆĘĞİŁŃŹŻ"
+		var _charset = " .ABCDEFGHIJKLMNOPQRSTUVWXYZ!:'/?¡¿ÁÀÄÂÃȦÆÇÉÈЁÊĞÍÌЇÎÑÓÒÖÔŒŞÚÙÜÛŸßİŚĄĆĘĞİŁŃŹŻÕ"
 		font_replace_sprite_ext(fntBig, sprBigNameFont, _charset, true, 2)
 		global.language_font_bigname_loaded = true
 	}

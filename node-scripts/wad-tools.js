@@ -37,6 +37,7 @@ const GameChunk = {
     "STRG": iota++,
     "TXTR": iota++,
     "AUDO": iota++,
+    "UILR": iota++,
     // GM1.4 chunks
     "CODE": iota++,
     "VARI": iota++,

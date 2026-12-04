@@ -1,4 +1,6 @@
 function scrKeyboardHandleKeyPress(_keycode) {
+	if (os_type == os_linux && _keycode == 223) _keycode = vk_tilde;
+	
 	switch (_keycode) {
 		case vk_escape:
 			if instance_exists(DebugObjectSpawner) {

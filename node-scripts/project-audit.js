@@ -24,6 +24,7 @@ let problemCounter = 0;
 
 function performSpriteAudit() {
     let ignoreOutput = "";
+    let any = false;
     for(const spriteName of projectSpriteNames) {
         if (spriteName in overrides) continue;
         const spriteLocation = project.locate("sprites", spriteName);
@@ -31,6 +32,7 @@ function performSpriteAudit() {
         if (!yyName) {
             console.log("Missing .yy file at", spriteLocation);
             problemCounter ++;
+            any = true;
             continue;
         }
         const yyPath = path.join(spriteLocation, yyName);
@@ -42,15 +44,16 @@ function performSpriteAudit() {
             if (!frames) {
                 console.log("Missing frames field in sprite", spriteName);
                 problemCounter ++;
+                any = true;
                 continue;
             }
             const myFrameCount = frames.length;
             if (basegameFrameCount != myFrameCount) {
                 let diff = basegameFrameCount - myFrameCount;
                 let sign = (diff > 0) ? "-" : "+";
-                console.log("( " + sign + Math.abs(diff) + " )", spriteName,
-                    "amount of frames mismatch", `${myFrameCount} to original ${basegameFrameCount}`);
+                console.log(spriteName, "amount of frames mismatch", `${myFrameCount} to original ${basegameFrameCount} (diff=${sign + Math.abs(diff)})`);
                 problemCounter ++;
+                any = true;
             }
             if (shouldAssetBeIgnored(spriteName)) {
                 ignoreOutput += spriteName + "/*.png\n";
@@ -61,8 +64,11 @@ function performSpriteAudit() {
             if (spriteName.toLowerCase() === spriteName) {
                 console.log(spriteName, "is all lower-case.");
             }
-            else console.log(spriteName, "is not found");
+            else {
+                console.log(spriteName, "is not found");
+            }
             problemCounter ++;
+            any = true;
         }
     }
 
@@ -70,11 +76,13 @@ function performSpriteAudit() {
         fs.writeFileSync(project.locate("sprites/.gitignore"), ignoreFileHeader + ignoreOutput);
         console.log("Sprite audit complete");
     }
-
-    console.log("Sprite audit complete");
+    else {
+        if (!any) console.log("All good");
+    }
 }
 
 function performSoundAudit() {
+    let any = false;
     let ignoreOutput = "";
     for(const soundName of projectSoundNames) {
         if (soundName in overrides) continue;
@@ -83,6 +91,7 @@ function performSoundAudit() {
         if (!yyName) {
             console.log("Missing .yy file at", spriteLocation);
             problemCounter ++;
+            any = true;
             continue;
         }
         const yyPath = path.join(spriteLocation, yyName);
@@ -98,12 +107,15 @@ function performSoundAudit() {
             }
             else console.log(soundName, "is not found");
             problemCounter ++;
+            any = true;
         }
     }
 
     if (Options.auditIgnores && ignoreOutput) {
         fs.writeFileSync(project.locate("sounds/.gitignore"), ignoreFileHeader + ignoreOutput);
     }
+
+    if (!any) console.log("All good");
 }
 
 function performCompletenesAudit() {
@@ -160,12 +172,16 @@ function performCompletenesAudit() {
     if (spritesBrokenCount) {
         console.log(spritesBrokenCount, "out of", projectSpriteNames.length, "sprites are still missing after the regeneration process.");
     }
-    else console.log("All project sprites were regenerated successfully!");
+    else {
+        console.log("All project sprites were regenerated successfully!");
+    }
 
     if (soundsBrokenCount) {
         console.log(soundsBrokenCount, "out of", projectSoundNames.length, "sounds are still missing after the regeneration process.");
     }
-    else console.log("All project sounds were regenerated successfully!");
+    else {
+        console.log("All project sounds were regenerated successfully!");
+    }
 }
 
 function performLangFolderCheck() {
@@ -181,12 +197,15 @@ function performLangFolderCheck() {
     catch (e) {
         console.log("Exception occured while copying localization files. Won't crash.", e.message);
     }
+    finally {
+        console.log("Done");
+    }
 }
 
 console.log("\x1b[32mCopying language files...\x1b[0m");
 performLangFolderCheck();
 
-console.log("\x1b[32mValidating sprite names...\x1b[0m");
+console.log("\n\x1b[32mValidating sprite names...\x1b[0m");
 performSpriteAudit();
 
 console.log("\n\x1b[32mValidating sound names...\x1b[0m");
@@ -196,6 +215,7 @@ console.log("\n\x1b[32mChecking for missing assets...\x1b[0m");
 performCompletenesAudit();
 
 if (problemCounter != 0) {
-    console.log("\nAudit found", problemCounter, "problems with the assets...");
+    let problemString = problemCounter == 1 ? "problem" : "problems";
+    console.log("\nAudit found", problemCounter, problemString, "with the assets...");
     process.exit(1);
 }
