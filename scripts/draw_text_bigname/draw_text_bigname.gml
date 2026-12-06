@@ -8,7 +8,7 @@ global.__bigname_surface_cache = {}
 /// @param alpha=-1
 /// @param scale=0.65
 /// @param angle=0
-function draw_text_bigname(_x, _y, _text, _color = draw_get_color(), _alpha = draw_get_alpha(), _scale = 0.65, _angle = 0) {
+function draw_text_bigname(_x, _y, _text, _color = draw_get_color(), _alpha = draw_get_alpha(), _scale = 0.6, _angle = 0) {
 	_text = string_upper(string_hash_to_newline(_text))
 
 	var _font = global.language_font_bigname_default,
@@ -27,7 +27,7 @@ function draw_text_bigname(_x, _y, _text, _color = draw_get_color(), _alpha = dr
 		draw_set_alpha(1)
 		
 		var _w = ceil(font_get_string_width(_text) * _scale),
-			_h = ceil(font_get_string_height(_text) * _scale)
+			_h = ceil(font_get_string_height(_text) * _scale) + 10
 		
 		_surface = surface_create(_w + 4, _h)
 		
@@ -55,20 +55,18 @@ function draw_text_bigname(_x, _y, _text, _color = draw_get_color(), _alpha = dr
 		draw_set_valign(_valign)
 		draw_set_alpha(_last_alpha)
 		
-		if (GM_build_type == "run") surface_save(_surface, "bigname/" + _text + ".png")
-		
 		struct_set_from_hash(global.__bigname_surface_cache, _key, _surface)
 	}
 	
 	/**/ if (_halign == fa_center) _x -= surface_get_width(_surface) / 2
 	else if (_halign == fa_right) _x -= surface_get_width(_surface)
 	
-	/**/ if (_valign == fa_middle) _y -= surface_get_height(_surface) / 2
-	else if (_valign == fa_bottom) _y -= surface_get_height(_surface)
+	/**/ if (_valign == fa_middle) _y -= (surface_get_height(_surface) - 10) / 2
+	else if (_valign == fa_bottom) _y -= (surface_get_height(_surface) - 10)
 	
 	var _f = draw_get_font()
 	draw_set_font(global.language_font_bigname_default)
-	draw_surface_ext(_surface, round(_x), round(_y - font_get_height_diff() - 6), 1, 1, _angle, _color, _alpha)
+	draw_surface_ext(_surface, ceil(_x), ceil(_y - font_get_height_diff() - 6), 1, 1, _angle, _color, _alpha)
 	draw_set_font(_f)
 }
 

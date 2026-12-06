@@ -1,31 +1,32 @@
 if lockstep_stop
 	exit
 
-draw_sprite(sprMainMenuSplat, splat, x, y)
-
-var col = (available ? (hover ? c_white : c_uigray) : c_uidark),
+var _x = x, _y = y,
 	
-	name = scrMenuButtonName(sprite_index, num),
-	offset = appear + hover
+	_color = (available ? (hover ? c_white : c_uigray) : c_uidark),
+	
+	_name = scrMenuButtonName(sprite_index, num),
+	
+	_offset = appear + hover
 
-if (image_blend != c_white) col = image_blend
+draw_sprite(sprMainMenuSplat, splat, _x, _y)
 
-y -= offset
+if (image_blend != c_white) _color = image_blend
 
-if is_string(name) {
+if (is_string(_name)) {
 	draw_set_halign(fa_center)
 	draw_set_valign(fa_middle)
 	
-	draw_text_bigname(x, y, name, col)
+	draw_text_bigname(_x, ceil(_y - _offset + 3), _name, _color)
 	
 	draw_set_halign(fa_left)
 	draw_set_valign(fa_top)
 }
 else {
-	draw_sprite_ext(sprite_index, image_index, x + 1, y + 1, 1, 1, 0, c_black, 1)
-	draw_sprite_ext(sprite_index, image_index, x, y + 1, 1, 1, 0, c_black, 1)
+	_y -= _offset
 	
-	draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, 0, col, 1)
+	draw_sprite_ext(sprite_index, image_index, _x + 1, _y + 1, 1, 1, 0, c_black, 1)
+	draw_sprite_ext(sprite_index, image_index, _x, _y + 1, 1, 1, 0, c_black, 1)
+	
+	draw_sprite_ext(sprite_index, image_index, _x, _y, 1, 1, 0, _color, 1)
 }
-
-y += offset
