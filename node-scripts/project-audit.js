@@ -202,6 +202,18 @@ function performLangFolderCheck() {
     }
 }
 
+function writeSecretsFileStub() {
+    const scriptFile = project.locate("scripts/SECRETS/SECRETS.gml");
+    
+    if (!fs.existsSync(scriptFile)) {
+        fs.writeFileSync(scriptFile, "#macro URL_DAILY_WEBHOOK \"THIS_COULD_BE_YOUR_DISCORD_WEBHOOK\"\n#macro URL_WEEKLY_WEBHOOK \"THIS_COULD_BE_YOUR_DISCORD_WEBHOOK\"\n");
+        console.log("Stub script created.");
+    }
+    else {
+        console.log("Script file already exists; not overwriting.");
+    }
+}
+
 console.log("\x1b[32mCopying language files...\x1b[0m");
 performLangFolderCheck();
 
@@ -213,6 +225,9 @@ performSoundAudit();
 
 console.log("\n\x1b[32mChecking for missing assets...\x1b[0m");
 performCompletenesAudit();
+
+console.log("\n\x1b[32mWriting SECRETS.gml stub...\x1b[0m");
+writeSecretsFileStub();
 
 if (problemCounter != 0) {
     let problemString = problemCounter == 1 ? "problem" : "problems";
