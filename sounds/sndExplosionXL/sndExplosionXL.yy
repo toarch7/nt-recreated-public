@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":2.192094,
+  "duration":2.1921089,
   "exportDir":"",
   "name":"sndExplosionXL",
   "parent":{

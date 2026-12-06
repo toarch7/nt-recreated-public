@@ -115,6 +115,7 @@ enum HitId {
 	PlayerRevive,
 	WeaponMimic,
 	GunGod,
+	BigBarrel,
 	NUM_HIT_IDS
 }
 
@@ -230,6 +231,7 @@ function scrDeathCauses() {
     scrDeathCauseDefine(HitId.PlayerRevive, sprMutant1Hurt, "REVIVE")
     scrDeathCauseDefine(HitId.WeaponMimic, sprWepMimicFire, "WEAPON MIMIC")
     scrDeathCauseDefine(HitId.GunGod, sprYVBossIdle, "GUN GOD")
+    scrDeathCauseDefine(HitId.BigBarrel, sprBigBarrel, "BIG BARREL")
 }
 
 /// @function scrDeathCauseDefine
