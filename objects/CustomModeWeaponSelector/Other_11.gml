@@ -22,7 +22,7 @@ for(var _weapon_id = 1; _weapon_id <= maxwep; ++_weapon_id) {
 		|| _weapon_id == wep_chicken_sword || _weapon_id == wep_black_sword
 		|| _weapon_id == wep_golden_revolver || _weapon_id == wep_ion_cannon
 		|| _weapon_id == wep_sentry_gun || _weapon_id == wep_party_gun
-		|| _weapon_id == wep_guitar
+		|| _weapon_id == wep_guitar || _weapon_id == wep_ultra_plasma_cannon
 	) {
 		var _group_index = _type + 1
 		

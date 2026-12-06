@@ -24,7 +24,7 @@ function scrWeapons() {
 		wep_naim - if aim assist should be ignored when using this weapon
 	*/
     
-    maxwep = 128
+    maxwep = 129
     wep_name = array_create(maxwep + 1, "")
     wep_type = array_create(maxwep + 1, Ammo.None)
     wep_auto = array_create(maxwep + 1, false)
@@ -1387,6 +1387,7 @@ function scrWeapons() {
     wep_swap[126] = sndSwapPistol
     wep_swap[127] = sndSwapPistol
     wep_swap[128] = sndSwapElectricGuitar
+    wep_swap[129] = sndSwapEnergy
 	
 	wep_naim[2] = true
 	wep_naim[8] = true

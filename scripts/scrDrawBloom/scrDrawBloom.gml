@@ -83,6 +83,8 @@ function scrDrawBloom() {
     draw_sprite_ext(sprite_index, -1, x, y, (image_xscale * 2), (image_xscale * 2), image_angle, c_white, 0.1)
     with(PlasmaBall)
     draw_sprite_ext(sprite_index, -1, x, y, (image_xscale * 2), (image_xscale * 2), image_angle, c_white, 0.1)
+    with(PlasmaUltra)
+    draw_sprite_ext(sprite_index, -1, x, y, (image_xscale * 2), (image_xscale * 2), image_angle, c_white, 0.1)
     with(PopoPlasma)
     draw_sprite_ext(sprite_index, -1, x, y, (image_xscale * 2), (image_xscale * 2), image_angle, c_white, 0.1)
     with(PlasmaImpact)

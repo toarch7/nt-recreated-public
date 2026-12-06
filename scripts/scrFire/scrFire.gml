@@ -931,6 +931,13 @@ function scrFire(_wep, _consume_ammo = true) {
 			}
 			scr_weapon_post(_gunangle, 30, 8, 6)
 			break
+		case wep_ultra_plasma_cannon:
+			snd_play_gun(_laser_brain ? sndPlasmaUltraUpg : sndPlasmaUltra)
+			with scr_projectile_create(x, y, PlasmaUltra, _gunangle, 1.5) {
+				scr_projectile_spread(1)
+			}
+			scr_weapon_post(_gunangle, 60, 30, 16, 18)
+			break
 		default: print("Unkown weapon:", _wep)
 	}
 	

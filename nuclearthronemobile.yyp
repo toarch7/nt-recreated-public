@@ -700,6 +700,7 @@
     {"id":{"name":"PlasmaHuge","path":"objects/PlasmaHuge/PlasmaHuge.yy",},},
     {"id":{"name":"PlasmaImpact","path":"objects/PlasmaImpact/PlasmaImpact.yy",},},
     {"id":{"name":"PlasmaTrail","path":"objects/PlasmaTrail/PlasmaTrail.yy",},},
+    {"id":{"name":"PlasmaUltra","path":"objects/PlasmaUltra/PlasmaUltra.yy",},},
     {"id":{"name":"PlayButton","path":"objects/PlayButton/PlayButton.yy",},},
     {"id":{"name":"Player","path":"objects/Player/Player.yy",},},
     {"id":{"name":"PopBurst","path":"objects/PopBurst/PopBurst.yy",},},
