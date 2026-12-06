@@ -1,1 +1,1 @@
-if (speed == 0) event_inherited()
+if (!attract) event_inherited()

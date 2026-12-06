@@ -9,3 +9,6 @@ image_angle += rot
 if (image_xscale < 0) {
 	instance_destroy()
 }
+else if ((current_frame % 10) < timescale && position_meeting(x, y, TopSmall)) {
+	instance_destroy()
+}
