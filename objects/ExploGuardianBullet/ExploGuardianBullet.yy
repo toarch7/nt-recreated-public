@@ -1,11 +1,11 @@
 {
   "$GMObject":"",
-  "%Name":"ExploguardianBullet",
+  "%Name":"ExploGuardianBullet",
   "eventList":[
     {"$GMEvent":"v1","%Name":"","collisionObjectId":null,"eventNum":0,"eventType":0,"isDnD":false,"name":"","resourceType":"GMEvent","resourceVersion":"2.0",},
   ],
   "managed":true,
-  "name":"ExploguardianBullet",
+  "name":"ExploGuardianBullet",
   "overriddenProperties":[],
   "parent":{
     "name":"Projectiles",
@@ -33,8 +33,8 @@
   "resourceVersion":"2.0",
   "solid":false,
   "spriteId":{
-    "name":"sprHorrorBullet",
-    "path":"sprites/sprHorrorBullet/sprHorrorBullet.yy",
+    "name":"sprExploGuardianBullet",
+    "path":"sprites/sprExploGuardianBullet/sprExploGuardianBullet.yy",
   },
   "spriteMaskId":{
     "name":"mskEnemyBullet1",

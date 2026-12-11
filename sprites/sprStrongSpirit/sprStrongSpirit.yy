@@ -2,9 +2,9 @@
   "$GMSprite": "v2",
   "%Name": "sprStrongSpirit",
   "bboxMode": 0,
-  "bbox_bottom": 19,
+  "bbox_bottom": 29,
   "bbox_left": 0,
-  "bbox_right": 26,
+  "bbox_right": 47,
   "bbox_top": 0,
   "collisionKind": 1,
   "collisionTolerance": 0,
@@ -14,64 +14,64 @@
   "frames": [
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "f856babf-c417-423f-92a6-b2c7d0ab683f",
-      "name": "f856babf-c417-423f-92a6-b2c7d0ab683f",
+      "%Name": "e153971e-7eb2-4a58-9942-12fb7adad617",
+      "name": "e153971e-7eb2-4a58-9942-12fb7adad617",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "2fb2c0bd-f2e4-41d4-8904-3cf1ae2bfef9",
-      "name": "2fb2c0bd-f2e4-41d4-8904-3cf1ae2bfef9",
+      "%Name": "a5804ba0-975a-4551-856e-6228f889e440",
+      "name": "a5804ba0-975a-4551-856e-6228f889e440",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "d1ca773a-82ed-47d3-b21b-51609fcea986",
-      "name": "d1ca773a-82ed-47d3-b21b-51609fcea986",
+      "%Name": "bfe95260-8312-412e-a796-4059cc7f724c",
+      "name": "bfe95260-8312-412e-a796-4059cc7f724c",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "a618a546-02d5-46c5-8f4d-480f23297735",
-      "name": "a618a546-02d5-46c5-8f4d-480f23297735",
+      "%Name": "826b286a-bb98-4cdb-83f5-4c0a5ba507dd",
+      "name": "826b286a-bb98-4cdb-83f5-4c0a5ba507dd",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "c7e2c30b-319c-4cd4-a79e-f012aa2af43d",
-      "name": "c7e2c30b-319c-4cd4-a79e-f012aa2af43d",
+      "%Name": "83fbd507-339a-4e88-b3fe-96c4ad6c8121",
+      "name": "83fbd507-339a-4e88-b3fe-96c4ad6c8121",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "64d19a68-285a-4756-be04-b7127bfcfe5a",
-      "name": "64d19a68-285a-4756-be04-b7127bfcfe5a",
+      "%Name": "c5c1821c-19f5-4d1e-9f81-25fdd3acb40f",
+      "name": "c5c1821c-19f5-4d1e-9f81-25fdd3acb40f",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "a5443c07-f218-4b74-8fd3-179ac89a7f30",
-      "name": "a5443c07-f218-4b74-8fd3-179ac89a7f30",
+      "%Name": "7c19a0d3-dcbd-4884-a8c7-229bd7cfb79e",
+      "name": "7c19a0d3-dcbd-4884-a8c7-229bd7cfb79e",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "ed50ea32-bc4c-4da9-b11c-f2b95b26036f",
-      "name": "ed50ea32-bc4c-4da9-b11c-f2b95b26036f",
+      "%Name": "d53368e9-54bc-418a-a742-e4275fae143f",
+      "name": "d53368e9-54bc-418a-a742-e4275fae143f",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     },
     {
       "$GMSpriteFrame": "v1",
-      "%Name": "bfd33339-cf82-4f26-a434-271522013038",
-      "name": "bfd33339-cf82-4f26-a434-271522013038",
+      "%Name": "4db7ae03-7cf8-4b23-a12f-0e9b2ed93c21",
+      "name": "4db7ae03-7cf8-4b23-a12f-0e9b2ed93c21",
       "resourceType": "GMSpriteFrame",
       "resourceVersion": "2.0"
     }
@@ -83,11 +83,11 @@
   "layers": [
     {
       "$GMImageLayer": "",
-      "%Name": "9bf41d16-f920-42ef-8ae2-cd0ce29dc441",
+      "%Name": "381fbafd-d6ea-4007-9597-f41a9b26f7a0",
       "blendMode": 0,
       "displayName": "default",
       "isLocked": false,
-      "name": "9bf41d16-f920-42ef-8ae2-cd0ce29dc441",
+      "name": "381fbafd-d6ea-4007-9597-f41a9b26f7a0",
       "opacity": 100,
       "resourceType": "GMImageLayer",
       "resourceVersion": "2.0",
@@ -158,7 +158,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "f856babf-c417-423f-92a6-b2c7d0ab683f",
+                    "name": "e153971e-7eb2-4a58-9942-12fb7adad617",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -166,7 +166,7 @@
                 }
               },
               "Disabled": false,
-              "id": "902f4df1-b0ee-4f8f-8fae-95b1a46deb85",
+              "id": "c92f2d86-dbf1-4731-ae0f-d423f5f555fa",
               "IsCreationKey": false,
               "Key": 0,
               "Length": 1,
@@ -180,7 +180,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "2fb2c0bd-f2e4-41d4-8904-3cf1ae2bfef9",
+                    "name": "a5804ba0-975a-4551-856e-6228f889e440",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -188,7 +188,7 @@
                 }
               },
               "Disabled": false,
-              "id": "080d66bb-bafb-4c40-a03f-14ab82b927e8",
+              "id": "d01de878-c496-46f0-8049-291b97ab8702",
               "IsCreationKey": false,
               "Key": 1,
               "Length": 1,
@@ -202,7 +202,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "d1ca773a-82ed-47d3-b21b-51609fcea986",
+                    "name": "bfe95260-8312-412e-a796-4059cc7f724c",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -210,7 +210,7 @@
                 }
               },
               "Disabled": false,
-              "id": "0da99661-95e0-478d-b1f1-f395c0f07823",
+              "id": "fdf89e48-3b38-46d3-919c-6255be4d7aad",
               "IsCreationKey": false,
               "Key": 2,
               "Length": 1,
@@ -224,7 +224,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "a618a546-02d5-46c5-8f4d-480f23297735",
+                    "name": "826b286a-bb98-4cdb-83f5-4c0a5ba507dd",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -232,7 +232,7 @@
                 }
               },
               "Disabled": false,
-              "id": "32eff150-c1b4-486c-9ce5-e4aa4fa85179",
+              "id": "bb58ef3b-b608-496a-8328-00a61fd89f99",
               "IsCreationKey": false,
               "Key": 3,
               "Length": 1,
@@ -246,7 +246,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "c7e2c30b-319c-4cd4-a79e-f012aa2af43d",
+                    "name": "83fbd507-339a-4e88-b3fe-96c4ad6c8121",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -254,7 +254,7 @@
                 }
               },
               "Disabled": false,
-              "id": "1bc41276-0208-475d-8297-fe5b74544946",
+              "id": "9c7ed6f6-f1b3-4842-b0ea-f84f8743cbf9",
               "IsCreationKey": false,
               "Key": 4,
               "Length": 1,
@@ -268,7 +268,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "64d19a68-285a-4756-be04-b7127bfcfe5a",
+                    "name": "c5c1821c-19f5-4d1e-9f81-25fdd3acb40f",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -276,7 +276,7 @@
                 }
               },
               "Disabled": false,
-              "id": "56834976-ea5a-435e-b23a-ee3f79ff3dca",
+              "id": "0aea94a3-4327-47a3-986a-f753a94e69c7",
               "IsCreationKey": false,
               "Key": 5,
               "Length": 1,
@@ -290,7 +290,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "a5443c07-f218-4b74-8fd3-179ac89a7f30",
+                    "name": "7c19a0d3-dcbd-4884-a8c7-229bd7cfb79e",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -298,7 +298,7 @@
                 }
               },
               "Disabled": false,
-              "id": "b0cea72e-ac8e-405e-922e-4812d018db6b",
+              "id": "cf96f384-92d2-4677-ad9b-5edeecfad271",
               "IsCreationKey": false,
               "Key": 6,
               "Length": 1,
@@ -312,7 +312,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "ed50ea32-bc4c-4da9-b11c-f2b95b26036f",
+                    "name": "d53368e9-54bc-418a-a742-e4275fae143f",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -320,7 +320,7 @@
                 }
               },
               "Disabled": false,
-              "id": "0f76a807-784e-48d9-9a42-cd7f2e0038ee",
+              "id": "9d649a6f-7969-4174-8cbf-dea551bb0d38",
               "IsCreationKey": false,
               "Key": 7,
               "Length": 1,
@@ -334,7 +334,7 @@
                 "0": {
                   "$SpriteFrameKeyframe": "",
                   "Id": {
-                    "name": "bfd33339-cf82-4f26-a434-271522013038",
+                    "name": "4db7ae03-7cf8-4b23-a12f-0e9b2ed93c21",
                     "path": "sprites/sprStrongSpirit/sprStrongSpirit.yy"
                   },
                   "resourceType": "SpriteFrameKeyframe",
@@ -342,7 +342,7 @@
                 }
               },
               "Disabled": false,
-              "id": "abf5303d-8e6f-4559-a22b-b52e4de9992d",
+              "id": "5d30a857-fd6f-4424-a01e-a40a9a376af4",
               "IsCreationKey": false,
               "Key": 8,
               "Length": 1,
@@ -366,7 +366,7 @@
     ],
     "visibleRange": null,
     "volume": 1,
-    "xorigin": 16,
+    "xorigin": 24,
     "yorigin": 26
   },
   "swatchColours": null,
@@ -377,5 +377,5 @@
   },
   "type": 0,
   "VTile": false,
-  "width": 32
+  "width": 48
 }

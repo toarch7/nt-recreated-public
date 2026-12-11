@@ -104,6 +104,7 @@ ObjectDepth[ProtoStatue] = -1
 ObjectDepth[Barrel] = 0
 ObjectDepth[ToxicBarrel] = 0
 ObjectDepth[GoldBarrel] = 0
+ObjectDepth[BigBarrel] = 0
 ObjectDepth[WaterMine] = -2
 ObjectDepth[Car] = 0
 ObjectDepth[CarVenus] = 0

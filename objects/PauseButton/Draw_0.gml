@@ -1,5 +1,9 @@
-if lockstep_stop
-	exit
+if (lockstep_stop) exit
+
+if (instance_exists(GameOver)) {
+	x = view_xview + gameover_screen_x
+	y = view_yview + gameover_screen_y
+}
 
 var _color = hover ? c_white : c_uigray,
 	_button_name = scrMenuButtonName(),

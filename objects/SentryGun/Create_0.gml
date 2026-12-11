@@ -18,9 +18,10 @@ friction = 0.2
 
 right = choose(1, -1)
 
-team = 2
-
+team = team_player
 
 spr_idle = sprSentryGun
 spr_hurt = sprSentryGun
 spr_dead = sprScorchmark
+
+spr_shadow = shd16

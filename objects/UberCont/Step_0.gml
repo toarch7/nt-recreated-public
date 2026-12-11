@@ -180,14 +180,21 @@ if (is_desktop) {
 	}
 }
 
-// manual handling for closing debug overlay console
-// because gamemaker automatically puts you into typing mode
-// once it opens the `scrKeyboardHandleKeyPress` doesn't get
-// run from Keypress - Any becuse the event is suppressed
+// manually handling for closing debug overlay console.
+// because gamemaker automatically puts you into typing mode,
+// once the console opens, `scrKeyboardHandleKeyPress` doesn't get
+// called in Keypress - Any (it's suppressesed by the input field)
 if (is_debug_overlay_open() && (opt_console || !public)
 	&& (keyboard_check_pressed(vk_escape) || (!is_keyboard_used_debug_overlay() && keyboard_check_pressed(vk_backspace)))
 ) {
 	scr_debug_overlay_toggle()
 	keyboard_clear(vk_backspace)
 	keyboard_clear(vk_escape)
+}
+
+// manually clear out alt keys on linux on focus change
+if (os_type == os_linux && os_is_paused()) {
+	keyboard_clear(vk_alt)
+	keyboard_clear(vk_lalt)
+	keyboard_clear(vk_ralt)
 }

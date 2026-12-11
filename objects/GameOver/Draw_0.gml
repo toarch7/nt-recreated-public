@@ -1,7 +1,7 @@
-if lockstep_stop
-	exit
+if (lockstep_stop) exit
 
-var _x = view_xview_center, _y = view_yview_center
+var _x = view_xview_center,
+	_y = view_yview_center
 
 // dark overlay
 draw_set_alpha(0.7)
@@ -57,7 +57,7 @@ if (UberCont.letterbox_frame >= 2) {
 }
 else splatimg = 0
 
-draw_sprite(sprGameOverCenterSplat, splatimg, _x, view_yview + view_height - 32)
+draw_sprite(sprGameOverCenterSplat, splatimg, _x, view_yview + view_height - LETTERBOX_SIZE - 3)
 
 if (offsety > 0) offsety = approach(offsety, 0, 32 * timescale)
 

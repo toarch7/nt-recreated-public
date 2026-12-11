@@ -50,6 +50,7 @@ if (os_type == os_android && _check) {
 }
 else {
 	game_directory = string_replace_all(game_save_id, "//", "/")
+	if (GM_is_sandboxed) game_directory = ""
 }
 
 my_player = undefined

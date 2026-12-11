@@ -1,7 +1,8 @@
 /// @description Downloading
 if async_load[? "id"] == list_request {
-	if async_load[? "status"] != 0
+	if (async_load[? "status"] != 0) {
 		exit
+	}
 	
 	var file = async_load[? "result"]
 	
@@ -91,8 +92,7 @@ if async_load[? "id"] == list_request {
 }
 
 if async_load[? "id"] == download_repo_req {
-	if async_load[? "status"] != 0
-		exit
+	if (async_load[? "status"] != 0) exit
 	
 	var result = async_load[? "result"]
 	
@@ -122,23 +122,46 @@ if async_load[? "id"] == download_repo_req {
 	}
 }
 
-if async_load[? "id"] == pack_download {
-	var status = async_load[? "status"]
+if (async_load[? "id"] == pack_download) {
+	var dl_status = async_load[? "status"],
+		http_status = async_load[? "http_status"]
 	
-	print(json_encode(async_load))
+	print(async_load[? "id"], json_encode(async_load))
 	
-	if status == 1 {
-		download_size = async_load[? "sizeDownloaded"]
-		download_length = async_load[? "contentLength"]
+	if (is_undefined(http_status) || (is_numeric(http_status) && http_status == 200)) {
+		if (dl_status == 1) {
+			download_size = async_load[? "sizeDownloaded"]
+			download_length = async_load[? "contentLength"]
+		}
+		else if (dl_status == 0) {
+			downloaded = 1
+			snd_play(sndHover)
+			
+			install_resourcepack(async_load[? "result"])
+		}
+		else {
+			error = "UNEXPECTED DOWNLOAD STATUS: " + string(dl_status)
+			snd_play(sndClickBack)
+		}
 	}
-	else if status == 0 {
-		downloaded = 1
-		snd_play(sndHover)
+	else if (is_numeric(http_status)) {
+		var _handled = false, _response_headers = undefined
 		
-		install_resourcepack(async_load[? "result"])
-	}
-	else {
-		error = "UNEXPECTED DOWNLOAD STATUS " + string(status)
-		snd_play(sndClickBack)
+		if (ds_exists(async_load[? "response_headers"], ds_type_map)) {
+			_response_headers = async_load[? "response_headers"]
+			print(json_encode(_response_headers, true))
+		}
+		
+		if (_response_headers != undefined) {
+			// moved
+			if (http_status == 302 && is_string(_response_headers[? "Location"])) {
+				pack_download = http_get_file(_response_headers[? "Location"], ".dl.pack.zip")
+				if (pack_download >= 0) _handled = true
+				download_size = 0
+				download_length = -1
+			}
+		}
+		
+		if (!_handled) error = "UNHANDLED HTTP STATUS: " + string(http_status)
 	}
 }

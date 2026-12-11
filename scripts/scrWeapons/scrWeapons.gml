@@ -24,7 +24,7 @@ function scrWeapons() {
 		wep_naim - if aim assist should be ignored when using this weapon
 	*/
     
-    maxwep = 128
+    maxwep = 129
     wep_name = array_create(maxwep + 1, "")
     wep_type = array_create(maxwep + 1, Ammo.None)
     wep_auto = array_create(maxwep + 1, false)
@@ -522,7 +522,7 @@ function scrWeapons() {
     wep_sprt[51] = sprDragon
     wep_area[51] = 13
     wep_auto[51] = true
-    wep_load[51] = 7
+    wep_load[51] = 14 /* TODO: NTu101: figure out new dragon delay. the new value is a guess */
     wep_text[51] = "hot breath"
 
     wep_name[52] = "FLARE GUN"
@@ -722,7 +722,7 @@ function scrWeapons() {
     wep_sprt[73] = sprFlameCannon
     wep_area[73] = 13
     wep_auto[73] = false
-    wep_load[73] = 44
+    wep_load[73] = 34 /* TODO: NTu101: figure out new flame cannon reload speed. the new value is a guess */
     wep_text[73] = "inferno"
 
     wep_name[74] = "LIGHTNING HAMMER"
@@ -1239,8 +1239,6 @@ function scrWeapons() {
     wep_gold[127] = true
     wep_swap[127] = sndSwapPistol
 	
-	/// @loc:note [Weapons] Electric Guitar isn't translated in the basegame as of right now
-	/// @loc:token [Weapons] 128:Name "ELECTRIC GUITAR"
     wep_name[128] = "ELECTRIC GUITAR"
     wep_type[128] = 0
     wep_cost[128] = 0
@@ -1248,9 +1246,17 @@ function scrWeapons() {
     wep_area[128] = -1
     wep_auto[128] = false
     wep_load[128] = 21
-	/// @loc:note [Weapons] Electric Guitar also uses the same description as the regular Guitar. NTM simply just adds a little sprinkle of detail to it
-	/// @loc:token [Weapons] 128:Text "fish can rock and roll"
-    wep_text[128] = "fish can rock and roll"
+    wep_text[128] = "no sleep at night"
+
+    wep_name[129] = "ULTRA PLASMA CANNON"
+    wep_type[129] = Ammo.Energy
+    wep_cost[129] = 99
+    wep_sprt[129] = sprUltraPlasmaCannon
+    wep_area[129] = -1
+    wep_auto[129] = false
+    wep_load[129] = 260 /* TOOD: NTu101: USPC reload TBD */
+    wep_text[129] = "parody"
+	wep_rads[129] = 1200
 
     wep_swap[0] = sndSwapPistol
     wep_swap[1] = sndSwapPistol
@@ -1381,6 +1387,7 @@ function scrWeapons() {
     wep_swap[126] = sndSwapPistol
     wep_swap[127] = sndSwapPistol
     wep_swap[128] = sndSwapElectricGuitar
+    wep_swap[129] = sndSwapEnergy
 	
 	wep_naim[2] = true
 	wep_naim[8] = true

@@ -22,7 +22,7 @@ function load_custom_sprites(_namespace, _load_directory) {
 			_sprite_name = string_replace(_file_name, ".png", ""),
 			_sprite_path = _load_directory + _file_name,
 			_sprite_location = $"{_namespace}/usersprites/{_file_name}",
-			_original_sprite = asset_get_index(_sprite_name),
+			_original_sprite = asset_get_index_w(_sprite_name),
 			_is_strip_replacement = false,
 			_strip_replacement_frames = -1,
 			_is_frame_replacement = false,
@@ -72,7 +72,7 @@ function load_custom_sprites(_namespace, _load_directory) {
 					continue
 				}
 				
-				_original_sprite = asset_get_index(string_copy(_sprite_name, 1, _strip_suffix_pos - 1))
+				_original_sprite = asset_get_index_w(string_copy(_sprite_name, 1, _strip_suffix_pos - 1))
 				if (sprite_exists(_original_sprite)) _sprite_name = sprite_get_name(_original_sprite)
 				_is_strip_replacement = true
 			}
@@ -97,7 +97,7 @@ function load_custom_sprites(_namespace, _load_directory) {
 						continue
 					}
 					
-					_original_sprite = asset_get_index(string_copy(_sprite_name, 1, _frame_suffix_pos - 1))
+					_original_sprite = asset_get_index_w(string_copy(_sprite_name, 1, _frame_suffix_pos - 1))
 					
 					if (sprite_exists(_original_sprite)) {
 						_sprite_name = sprite_get_name(_original_sprite)

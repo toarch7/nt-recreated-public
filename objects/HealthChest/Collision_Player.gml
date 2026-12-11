@@ -17,7 +17,12 @@ if !instance_exists(GenCont) {
 	
 	snd_play(scr_skill_get(mut_second_stomach) ? sndHealthChestBig : sndHealthChest)
 	
-	with (p) instance_create(x, y, HealFX)
+	with (p) {
+		with (instance_create(x, y, HealFX)) {
+			sprite_index = (scr_skill_get(mut_second_stomach) ? sprHealGiantFX : sprHealBigFX)
+		}
+	}
+	
 	scrPlayerHeal(p, num, true)
 	
 	instance_destroy()

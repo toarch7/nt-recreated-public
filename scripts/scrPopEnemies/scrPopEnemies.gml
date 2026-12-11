@@ -1,7 +1,11 @@
 function scrPopEnemies() {
 	static __spawn = function() {
 		if (argument_count == 0) return noone
-		return instance_create(bbox_center_x + orandom(2), bbox_center_y + orandom(2), argument[irandom(argument_count - 1)])
+		
+		return instance_create(
+			bbox_center_x + orandom(2),
+			bbox_center_y + orandom(2),
+			argument[irandom(argument_count - 1)])
 	}
 	
     // this script is being executed from within Floor object context...
@@ -28,7 +32,16 @@ function scrPopEnemies() {
 				__spawn(MaggotSpawn, Scorpion)
 			}
 			else if (random(30) < 1) {
-				__spawn(Barrel)
+				if (random(1) < 0.01) {
+					with (instance_create(x, y, PortalClear)) {
+						image_xscale *= 2
+						image_yscale *= 2
+					}
+					__spawn(BigBarrel)
+				}
+				else {
+					__spawn(Barrel)
+				}
 				
 				repeat (3) {
 					__spawn(Bandit)

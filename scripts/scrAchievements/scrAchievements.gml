@@ -36,7 +36,7 @@ enum Achievement {
 	UNSTOPPABLE = 27,
 	FROG_ZONE = 28,
 	IMPOSSIBLE = 29,
-	SINCERE_APPOLOGIES = 30,
+	SINCERE_APOLOGIES = 30,
 	
 	 // Bosses
 	BOSS_BIGBANDIT = 31,
@@ -71,6 +71,9 @@ enum Achievement {
 	HORROR_CSKIN = 56,
 	ROGUE_CSKIN = 57,
 	CUZ_CSKIN = 58,
+	
+	 // U101
+	BIG_BARREL = 59,
 }
 
 /// @function scrAchievementCreate
@@ -116,7 +119,7 @@ function scrAchievements() {
 	scrAchievementCreate(Achievement.UNSTOPPABLE,        true,    0, "Unstoppable",             "Reach Level Ultra as Skeleton")
 	scrAchievementCreate(Achievement.FROG_ZONE,          true,    0, "Frog Zone",               "Play as Frog")
 	scrAchievementCreate(Achievement.IMPOSSIBLE,         true,    0, "Impossible",              "Sit on the Nuclear Throne\nas headless Chicken")
-	scrAchievementCreate(Achievement.SINCERE_APPOLOGIES, true,    0, "Sincere Apologies",       "Kill yourself with a Disc Gun")
+	scrAchievementCreate(Achievement.SINCERE_APOLOGIES,  true,    0, "Sincere Apologies",       "Kill yourself with a Disc Gun")
 	scrAchievementCreate(Achievement.BOSS_BIGBANDIT,     false,   1, "Bandit Stopper",          "Defeat Big Bandit")
 	scrAchievementCreate(Achievement.BOSS_BIGDOG,        false,   1, "Dog Owner",               "Defeat Big Dog")
 	scrAchievementCreate(Achievement.BOSS_LILHUNTER,     false,   1, "Hunter Killer",           "Defeat Lil Hunter")
@@ -146,6 +149,7 @@ function scrAchievements() {
 	scrAchievementCreate(Achievement.HORROR_CSKIN,       true,    0, "Drama",                   "Reach the I.D.P.D. Headquarters\nwith 3 or less mutations as Horror.")
 	scrAchievementCreate(Achievement.ROGUE_CSKIN,        true,    0, "Forgiveness",             "Don’t defeat Lil Hunter as Rogue.")
 	scrAchievementCreate(Achievement.CUZ_CSKIN,          true,    0, "Strapped",                "Carry 6 cursed weapons as Cuz.")
+	scrAchievementCreate(Achievement.BIG_BARREL,         true,    0, "Big Barrel",              "Big Barrel.")
 	
 	achievementmax = array_length(chiev_name) - 1
 	

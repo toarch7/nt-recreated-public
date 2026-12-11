@@ -1,5 +1,5 @@
 function scr_screenshake(_amount) {
-	with BackCont {
+	with (BackCont) {
 		shake += _amount * UberCont.opt_shake
 	}
 }

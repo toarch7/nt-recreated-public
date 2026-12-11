@@ -486,6 +486,7 @@ function t_lerp(a, b, amount) {
 #macro wep_eggplant 126
 #macro wep_golden_frog_pistol 127
 #macro wep_electric_guitar 128
+#macro wep_ultra_plasma_cannon 129
 
 #macro mut_none 0
 #macro mut_rhino_skin 1
