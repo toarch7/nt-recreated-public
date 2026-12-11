@@ -44,9 +44,3 @@ date_set_timezone(timezone_utc)
 
 display_set_timing_method(tm_sleep)
 display_set_sleep_margin(33)
-
-texturegroup_load("bosses", true)
-texturegroup_load("portraits", true)
-texturegroup_load("rare", true)
-texturegroup_load("ui", true)
-texturegroup_load("unused", true)

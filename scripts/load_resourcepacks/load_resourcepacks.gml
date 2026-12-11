@@ -3,7 +3,7 @@
 
 #macro resourcepack_texturegen_prefix "__PACK_TEXTUREGEN_"
 
-global.__resourcepack_sprite_frame_transparency_cache = {}
+global.__resourcepack_sprite_frame_props = {}
 
 function load_resourcepacks() {
 	globalvar Resourcepacks;
@@ -38,19 +38,19 @@ function load_resourcepacks() {
 	global.custom_sprite_registry = {}
 	
 	// load cached static sprite transparency frames information
-	if (GM_build_type != "run" && file_exists(".rp_frame_transparency_cache.json")) {
+	if (GM_build_type != "run" && file_exists(".rp_frame_props_cache.json")) {
 		try {
-			var _data = json_parse(file_read(".rp_frame_transparency_cache.json"))
+			var _data = json_parse(file_read(".rp_frame_props_cache.json"))
 			
 			if (is_struct(_data) && _data[? "__cache_version__"] == GAME_BUILD) {
-				global.__resourcepack_sprite_frame_transparency_cache = _data
+				global.__resourcepack_sprite_frame_props = _data
 			}
 		}
 		catch(e) { print(e) }
 	}
 	
 	// store current cache version
-	global.__resourcepack_sprite_frame_transparency_cache[$ "__cache_version__"] = GAME_BUILD
+	global.__resourcepack_sprite_frame_props[$ "__cache_version__"] = GAME_BUILD
 	
 	//
 	print("Default sprite culling is", gpu_get_sprite_cull() ? "ON" : "OFF")
@@ -176,6 +176,6 @@ function load_resourcepacks() {
 	}
 	
 	// store cached transparency frames
-	file_write(".rp_frame_transparency_cache.json",
-		json_stringify(global.__resourcepack_sprite_frame_transparency_cache, GM_build_type == "run"))
+	file_write(".rp_frame_props_cache.json",
+		json_stringify(global.__resourcepack_sprite_frame_props, GM_build_type == "run"))
 }

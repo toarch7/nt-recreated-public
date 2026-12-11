@@ -13,10 +13,7 @@ function CustomTexturePageRect(_name, _image, _max_images, _width, _height, _spr
 	
 	sprite = _sprite
 	
-	weight = _width * _height * _height
-	
 	dynamic = false
-	fully_transparent = false
 	
 	x = 0
 	y = 0
@@ -27,70 +24,145 @@ function CustomTexturePageRect(_name, _image, _max_images, _width, _height, _spr
 	is_sorted = false
 	sort_index = -1
 	
-	static do_transparency_check = function() {
+	is_cropped = false
+	
+	crop_l = 0
+	crop_t = 0
+	crop_r = 0
+	crop_b = 0
+	
+	fully_transparent = false
+	
+	static get_width = function() {
+		return is_cropped ? (crop_r - crop_l) : width
+	}
+	
+	static get_height = function() {
+		return is_cropped ? (crop_b - crop_t) : height
+	}
+	
+	static do_sprite_information_processing = function() {
 		static _buffer = buffer_create(65_536, buffer_grow, 1)
 		
-		var _cache_key = name,
-			
-			_cache = global.__resourcepack_sprite_frame_transparency_cache,
-			
-			_max_images = sprite_get_number(sprite);
+		var _cache_key = $"{name}:{image_index}",
+			_info = global.__resourcepack_sprite_frame_props[$ _cache_key]
 		
-		if (variable_struct_exists(_cache, _cache_key)) {
-			var _cache_frames = _cache[$ _cache_key]
-			if (image_index >= 0 && image_index < array_length(_cache_frames)) {
-				fully_transparent = _cache_frames[image_index]
-				exit
+		if (is_struct(_info)) {
+			fully_transparent = _info.is_transparency_frame
+			
+			var _cropping = _info.cropping
+			
+			if (_cropping.is_cropped) {
+				is_cropped = true
+				crop_l = _cropping.crop_l
+				crop_t = _cropping.crop_t
+				crop_r = _cropping.crop_r
+				crop_b = _cropping.crop_b
 			}
+			
+			exit
 		}
+		else _info = {}
 		
 		sprite_prefetch(sprite)
 		
-		_cache[$ _cache_key] = array_create(_max_images, false)
-		
 		//
-		var _surface = surface_create(width, height),
+		var _subimage = image_index,
+			
+			_width = width,
+			_height = height,
+			
+			_surface = surface_create(_width, _height),
 			
 			_ox = sprite_get_xoffset(sprite),
 			_oy = sprite_get_yoffset(sprite),
 			
-			_size = 4 * width * height,
-			_width_size = 4 * width;
+			_size = 4 * _width * _height,
+			_width_size = 4 * _width;
 		
-		for(var _subimage = 0; _subimage < _max_images; _subimage ++) {
+		//
+		surface_set_target(_surface)
+		draw_clear_alpha(c_black, 0)
+		draw_sprite(sprite, _subimage, _ox, _oy)
+		surface_reset_target()
+		
+		//
+		buffer_get_surface(_buffer, _surface, 0)
+		
+		//
+		var _is_transparent = true,
 			
-			surface_set_target(_surface)
-			draw_clear_alpha(c_black, 0)
-			draw_sprite(sprite, _subimage, _ox, _oy)
-			surface_reset_target()
-			
-			surface_save(_surface, $"blyaa/{name}_{_subimage}.png")
-			
-			//
-			buffer_get_surface(_buffer, _surface, 0)
-			
-			//
-			var _result = true
-			for (var _offset = 0; _offset < _size; _offset += 4) {
-				if (buffer_peek(_buffer, _offset + 3, buffer_u8) != 0) {
-					_result = false
-					break
-				}
+			_pixel_index = 0,
+			_crop_l = infinity,
+			_crop_t = infinity,
+			_crop_r = -infinity,
+			_crop_b = -infinity
+		
+		for (var _offset = 0; _offset < _size; _offset += 4) {
+			if (buffer_peek(_buffer, _offset + 3, buffer_u8) != 0) {
+				var _crop_x = _pixel_index % _width,
+					_crop_y = _pixel_index div _width
+				
+				_crop_l = min(_crop_l, _crop_x)
+				_crop_r = max(_crop_r, _crop_x)
+				
+				_crop_t = min(_crop_t, _crop_y)
+				_crop_b = max(_crop_b, _crop_y)
+				
+				if (_is_transparent) _is_transparent = false
 			}
 			
-			// store transparency in cache
-			_cache[$ _cache_key][_subimage] = _result
-			if (image_index == _subimage) {
-				fully_transparent = _result
-			}
+			_pixel_index ++
 		}
+		
+		var _is_cropped = (!(_crop_l == infinity || _crop_t == infinity || _crop_r == -infinity || _crop_b == -infinity))
+		
+		if (!_is_cropped) {
+			_crop_l = 0
+			_crop_t = 0
+			_crop_r = 0
+			_crop_b = 0
+		}
+		else {
+			_crop_l --
+			_crop_t --
+			_crop_r ++
+			_crop_b ++
+		}
+		
+		//
+		fully_transparent = _is_transparent
+		_info.is_transparency_frame = _is_transparent
+		
+		//
+		is_cropped = _is_cropped
+		crop_l = _crop_l
+		crop_t = _crop_t
+		crop_r = _crop_r
+		crop_b = _crop_b
+		_info.cropping = {
+			crop_l: _crop_l, crop_t: _crop_t,
+			crop_r: _crop_r, crop_b: _crop_b,
+			is_cropped: _is_cropped
+		}
+		
+		//
+		global.__resourcepack_sprite_frame_props[$ _cache_key] = _info
 		
 		//
 		surface_free(_surface)
 	}
 	
-	if (!_is_dynamic) do_transparency_check()
+	//
+	do_sprite_information_processing()
 	
+	//
+	static get_weight = function() {
+		var _h = get_height()
+		return get_width() * _h * _h
+	}
+	
+	//
 	static to_frame_entry = function(_texturepage_index) {
 		if (fully_transparent) {
 			return {
@@ -104,11 +176,23 @@ function CustomTexturePageRect(_name, _image, _max_images, _width, _height, _spr
 			}
 		}
 		
+		if (is_cropped) {
+			return {
+				"x": x,
+				"y": y,
+				"w": width,
+				"h": height,
+				"crop_width": get_width(),
+				"crop_height": get_height(),
+				"tp": _texturepage_index
+			}
+		}
+		
 		return {
 			"x": x,
 			"y": y,
-			"w": width,
-			"h": height,
+			"w": get_width(),
+			"h": get_height(),
 			"tp": _texturepage_index
 		}
 	}
@@ -133,13 +217,14 @@ function CustomTexturePageCompactor() constructor {
 			_max_width = 0
 		
 		for(var i = _from_index; i < _count; ++i) {
-			var _rectangle = _rectangles[i]
+			var _rectangle = _rectangles[i],
+				_w = _rectangle.get_width(),
+				_h = _rectangle.get_height()
 			
 			if (!_rectangle.is_sorted && !_rectangle.fully_transparent
-				&& _rectangle.width < _min_width && _rectangle.width > _max_width
-				&& _rectangle.height <= _max_height
+				&& _w < _min_width && _w > _max_width && _h <= _max_height
 			) {
-				_max_width = _rectangle.width
+				_max_width = _w
 				_result_index = i
 			}
 		}
@@ -160,7 +245,7 @@ function CustomTexturePageCompactor() constructor {
 			_texture_pages = [];
 		
 		array_sort(_rectangles, function(a, b) {
-			var _d = b.weight - a.weight
+			var _d = b.get_weight() - a.get_weight()
 			if (_d == 0) {
 				_d = (b.image_number - a.image_number)
 				if (_d == 0) {
@@ -193,8 +278,8 @@ function CustomTexturePageCompactor() constructor {
 			
 			var _sprite_name = _rectangle.name,
 				
-				_width = _rectangle.width,
-				_height = _rectangle.height,
+				_width = _rectangle.get_width(),
+				_height = _rectangle.get_height(),
 				
 				_is_transparent = _rectangle.fully_transparent,
 				
@@ -219,8 +304,8 @@ function CustomTexturePageCompactor() constructor {
 			}
 			
 			if (_all_good && !_is_transparent) {
-				_rectangle.x = _px
-				_rectangle.y = _py
+				_rectangle.x = _px - _rectangle.crop_l
+				_rectangle.y = _py - _rectangle.crop_t
 				
 				_rectangle.sort_index = _rectangle_index
 				_rectangle.is_sorted = true
@@ -236,8 +321,8 @@ function CustomTexturePageCompactor() constructor {
 						
 						if (_fit == undefined) break
 						
-						_fit.x = _px
-						_fit.y = _py
+						_fit.x = _px - _fit.crop_l
+						_fit.y = _py - _fit.crop_t
 						
 						_fit.is_sorted = true
 						_fit.image_blend = c_gray
@@ -250,9 +335,10 @@ function CustomTexturePageCompactor() constructor {
 							_sprite_data[$ _fit.name] = [ _fit ]
 						}
 						
-						_leftover -= _fit.width
+						_leftover -= _fit.get_width()
 						if (_leftover <= 0) break
-						_px = _fit.x + _fit.width
+						
+						_px = _fit.x + _fit.get_width()
 					}
 					
 					if ((_py + _max_rect_height + _height) > _grid_height) {
@@ -274,8 +360,8 @@ function CustomTexturePageCompactor() constructor {
 							_all_good = false
 						}
 						else {
-							_rectangle.x = _px
-							_rectangle.y = _py
+							_rectangle.x = _px - _rectangle.crop_l
+							_rectangle.y = _py - _rectangle.crop_t
 						}
 					}
 				}
@@ -373,6 +459,18 @@ function CustomTexturePageCompactor() constructor {
 								_frame.y + sprite_get_yoffset(_sprite))
 					
 					if (debug_render_custom_texturepage_backgrounds) {
+						//
+						if (_frame.is_cropped) {
+							draw_set_color(c_red)
+							
+							draw_rectangle(
+								_frame.x + _frame.crop_l, _frame.y + _frame.crop_t,
+								_frame.x + _frame.crop_r, _frame.y + _frame.crop_b, true)
+							
+							draw_set_color(c_white)
+						}
+						
+						//
 						var _str = $"{string_trim_start(_sprite_name, [ resourcepack_texturegen_prefix ])}\n{_frame.image_index}"
 						
 						draw_set_color(c_black)

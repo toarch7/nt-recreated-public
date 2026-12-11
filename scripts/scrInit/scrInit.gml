@@ -268,11 +268,10 @@ function scrInit() {
 }
 
 function scrInitPostGamestart() {
-	
-	with UberCont {
-		if is_desktop {
+	with (UberCont) {
+		if (is_desktop) {
 			call_after(5, function() {
-				if window_get_fullscreen() != opt_fullscreen {
+				if (window_get_fullscreen() != opt_fullscreen) {
 					scr_window_set_fullscreen(opt_fullscreen)
 				}
 			})
