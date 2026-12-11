@@ -41,15 +41,16 @@ if os_type == os_android {
 
 if (alarm[0] > 0) exit
 
-if os_type == os_android && check {
+if (os_type == os_android && check) {
     game_directory = "/sdcard/games/com.toncho.nuclearthrone/files/"
 
-    if !directory_exists(game_directory) {
+    if (!directory_exists(game_directory)) {
         directory_create(game_directory)
     }
 }
 else {
 	game_directory = string_replace_all(game_save_id, "//", "/")
+	if (GM_is_sandboxed) game_directory = ""
 }
 
 my_player = undefined

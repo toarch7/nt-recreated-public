@@ -865,6 +865,7 @@
     {"name":"angle_lerp","order":78,"path":"scripts/angle_lerp/angle_lerp.yy",},
     {"name":"array_diff","order":144,"path":"scripts/array_diff/array_diff.yy",},
     {"name":"array_random","order":190,"path":"scripts/array_random/array_random.yy",},
+    {"name":"asset_get_index_w","order":214,"path":"scripts/asset_get_index_w/asset_get_index_w.yy",},
     {"name":"background_set_colour","order":1,"path":"scripts/background_set_colour/background_set_colour.yy",},
     {"name":"base_convert","order":130,"path":"scripts/base_convert/base_convert.yy",},
     {"name":"bit_check","order":141,"path":"scripts/bit_check/bit_check.yy",},

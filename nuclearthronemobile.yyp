@@ -997,6 +997,7 @@
     {"id":{"name":"array_diff","path":"scripts/array_diff/array_diff.yy",},},
     {"id":{"name":"array_random","path":"scripts/array_random/array_random.yy",},},
     {"id":{"name":"assert","path":"scripts/assert/assert.yy",},},
+    {"id":{"name":"asset_get_index_w","path":"scripts/asset_get_index_w/asset_get_index_w.yy",},},
     {"id":{"name":"background_set_colour","path":"scripts/background_set_colour/background_set_colour.yy",},},
     {"id":{"name":"base_convert","path":"scripts/base_convert/base_convert.yy",},},
     {"id":{"name":"bit_check","path":"scripts/bit_check/bit_check.yy",},},

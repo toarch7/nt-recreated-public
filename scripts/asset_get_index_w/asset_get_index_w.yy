@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"asset_get_index_w",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"asset_get_index_w",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

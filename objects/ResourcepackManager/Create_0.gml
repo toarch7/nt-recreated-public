@@ -157,7 +157,7 @@ direct_download = function(repo, branch = -1) {
 	if branch == -1 {
 		download_repo_req = http_get("https://api.github.com/repos/" + repo)
 	}
-	else pack_download = http_get_file("https://github.com/" + repo + "/archive/refs/heads/" + branch + ".zip", "pack.zip")
+	else pack_download = http_get_file("https://github.com/" + repo + "/archive/refs/heads/" + branch + ".zip", ".dl.pack.zip")
 	
 	downloading = true
 	download_size = 0
