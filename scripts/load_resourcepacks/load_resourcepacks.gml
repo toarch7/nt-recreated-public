@@ -108,7 +108,7 @@ function load_resourcepacks() {
 			_texturegroup_info = _compactor.write_texturegroup_info_and_textures(_texture_pages, resourcepack_texturegen_prefix)
 		
 		if (GM_build_type == "run") {
-			file_write("resourcepack-texturegroup.json", json_stringify(_texturegroup_info, true))
+			file_write(game_directory + "resourcepack-texturegroup.json", json_stringify(_texturegroup_info, true))
 		}
 		
 		texturegroup_add(

@@ -124,8 +124,8 @@ function CustomTexturePageRect(_name, _image, _max_images, _width, _height, _spr
 			_crop_b = 0
 		}
 		else {
-			_crop_l --
-			_crop_t --
+			if (_crop_l > 0) _crop_l --
+			if (_crop_t > 0) _crop_t --
 			_crop_r ++
 			_crop_b ++
 		}
@@ -177,13 +177,18 @@ function CustomTexturePageRect(_name, _image, _max_images, _width, _height, _spr
 		}
 		
 		if (is_cropped) {
+			var _w = get_width(), _h = get_height();
+			
 			return {
 				"x": x,
 				"y": y,
-				"w": width,
-				"h": height,
-				"crop_width": get_width(),
-				"crop_height": get_height(),
+				"w": _w,
+				"h": _h,
+				// this shit was confusing
+				"crop_width": _w,
+				"crop_height": _h,
+				"x_offset": crop_l,
+				"y_offset": crop_t,
 				"tp": _texturepage_index
 			}
 		}
@@ -304,8 +309,8 @@ function CustomTexturePageCompactor() constructor {
 			}
 			
 			if (_all_good && !_is_transparent) {
-				_rectangle.x = _px - _rectangle.crop_l
-				_rectangle.y = _py - _rectangle.crop_t
+				_rectangle.x = _px
+				_rectangle.y = _py
 				
 				_rectangle.sort_index = _rectangle_index
 				_rectangle.is_sorted = true
@@ -321,8 +326,8 @@ function CustomTexturePageCompactor() constructor {
 						
 						if (_fit == undefined) break
 						
-						_fit.x = _px - _fit.crop_l
-						_fit.y = _py - _fit.crop_t
+						_fit.x = _px
+						_fit.y = _py
 						
 						_fit.is_sorted = true
 						_fit.image_blend = c_gray
@@ -338,7 +343,7 @@ function CustomTexturePageCompactor() constructor {
 						_leftover -= _fit.get_width()
 						if (_leftover <= 0) break
 						
-						_px = _fit.x + _fit.get_width()
+						_px += _fit.get_width()
 					}
 					
 					if ((_py + _max_rect_height + _height) > _grid_height) {
@@ -360,8 +365,8 @@ function CustomTexturePageCompactor() constructor {
 							_all_good = false
 						}
 						else {
-							_rectangle.x = _px - _rectangle.crop_l
-							_rectangle.y = _py - _rectangle.crop_t
+							_rectangle.x = _px
+							_rectangle.y = _py
 						}
 					}
 				}
@@ -397,7 +402,7 @@ function CustomTexturePageCompactor() constructor {
 			array_push(_texture_pages, _sprite_data)
 		}
 		
-		file_write("texture_pages.json", json_stringify(_texture_pages, true))
+		file_write(game_directory + "texture_pages.json", json_stringify(_texture_pages, true))
 		
 		return _texture_pages
 	}
@@ -453,10 +458,17 @@ function CustomTexturePageCompactor() constructor {
 						draw_rectangle(_frame.x, _frame.y, _frame.x + _frame.width, _frame.y + _frame.height, !_frame.is_sorted)
 					}
 					
-					draw_sprite(_sprite, _frame.image_index,
-								
-								_frame.x + sprite_get_xoffset(_sprite),
-								_frame.y + sprite_get_yoffset(_sprite))
+					draw_sprite_part(
+						_sprite, _frame.image_index,
+						
+						_frame.crop_l,
+						_frame.crop_t,
+						
+						_frame.get_width(),
+						_frame.get_height(),
+						
+						_frame.x,
+						_frame.y)
 					
 					if (debug_render_custom_texturepage_backgrounds) {
 						//
@@ -502,7 +514,7 @@ function CustomTexturePageCompactor() constructor {
 			
 			surface_reset_target()
 			
-			var _texture_name = $"texturepage_{_texturepage_index}.png"
+			var _texture_name = $"{game_directory}/texturepage_{_texturepage_index}.png"
 			array_push(_texturegroup_textures, _texture_name)
 			surface_save(_surface, _texture_name)
 		}
