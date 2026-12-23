@@ -170,7 +170,10 @@ function scrFire(_wep, _consume_ammo = true) {
 			scr_weapon_post(_gunangle, 10, 2, 5)
 			with scr_projectile_create(x, y, Grenade, _gunangle, 10) {
 				scr_projectile_spread(3)
-				if (_is_golden) sprite_index = sprGoldGrenade
+				if (_is_golden) {
+					sprite_index = sprGoldGrenade
+					speed ++
+				}
 			}
 			break
 		case wep_minigun:
