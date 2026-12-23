@@ -10,7 +10,7 @@
   "compression":2,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.53,
+  "duration":0.5180499,
   "exportDir":"",
   "name":"sndCrownRandom",
   "parent":{

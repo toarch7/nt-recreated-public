@@ -4,8 +4,8 @@ song = custom_sound_check(musThemeA)
 amb = custom_sound_check(amb0)
 music_sound = -1
 
-if !snd_is_playing(musCredits) {
-    snd_play_music(song, false)
+if (!snd_is_playing(musCredits)) {
+	snd_play_music(song, false)
 	
     alarm[0] = audio_sound_length(song) * 30
 	

@@ -21,25 +21,33 @@ function print() {
 }
 
 function scr_log_push(_message, _color = c_white, _output_echo = true) {
-	if string_count("\n", _message) > 0 {
-		var list = string_split(_message, "\n", true),
-			count = array_length(list)
+	var _lo = global.log_output,
+		_lc = global.log_color
+	
+	//
+	if (string_pos("\n", _message) != 0) {
+		var _lines = string_split(_message, "\n", true),
+			_line_count = array_length(_lines)
 		
-		repeat (count) {
-			scr_log_push(list[-- count], _color)
+		repeat (_line_count) {
+			array_insert(_lo, 0, _lines[-- _line_count])
+			array_insert(_lc, 0, _color)
 		}
-		
-		exit
+	}
+	else {
+		array_insert(_lo, 0, _message)
+		array_insert(_lc, 0, _color)
 	}
 	
-	if (array_length(global.log_output) >= CONSOLE_LOG_CAPACITY) {
-		array_delete(global.log_output, CONSOLE_LOG_CAPACITY - 1, 1)
-		array_delete(global.log_color, CONSOLE_LOG_CAPACITY - 1, 1)
+	//
+	var _sz = array_length(_lo)
+	if (_sz > CONSOLE_LOG_CAPACITY) {
+		var _delete_count = _sz - CONSOLE_LOG_CAPACITY + 1
+		array_delete(_lo, CONSOLE_LOG_CAPACITY - 1, _delete_count)
+		array_delete(_lc, CONSOLE_LOG_CAPACITY - 1, _delete_count)
 	}
 	
-	array_insert(global.log_output, 0, _message)
-	array_insert(global.log_color, 0, _color)
-	
+	//
 	if (_output_echo) show_debug_message(_message)
 }
 
