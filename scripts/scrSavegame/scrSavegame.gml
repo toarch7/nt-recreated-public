@@ -246,6 +246,8 @@ function scrSavegamePlayers(_buffer, _is_load) {
 					var _key = _keys[j],
 						_value = self[$ _key]
 					
+					if (is_method(_value)) continue
+					
 					_player_info[$ _key] = _value
 				}
 				
