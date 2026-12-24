@@ -9,7 +9,7 @@ if (!instance_exists(target)) {
 	exit
 }
 
-if (scrTargetIsVisible(target)) {
+if (scrTargetIsVisible(target, 240)) {
     if (random(5) >= 4) {
 		scrWalk(mcr_target_direction + orandom(10), 0)
 		exit
