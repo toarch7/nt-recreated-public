@@ -3,7 +3,7 @@
   "%Name":"YYExtra",
   "androidactivityinject":"",
   "androidclassname":"YYExtra",
-  "androidcodeinjection":"",
+  "androidcodeinjection":"<YYAndroidProguard>\n-keep class com.toncho.nuclearthrone.YYExtra { *; }\n</YYAndroidProguard>",
   "androidinject":"",
   "androidmanifestinject":"",
   "androidPermissions":[
@@ -15,12 +15,12 @@
   "androidsourcedir":"",
   "author":"",
   "classname":"",
-  "copyToTargets":8,
+  "copyToTargets":200,
   "description":"",
   "exportToGame":true,
   "extensionVersion":"0.0.1",
   "files":[
-    {"$GMExtensionFile":"v1","%Name":"YYExtra.ext","constants":[],"copyToTargets":8,"filename":"YYExtra.ext","final":"","functions":[
+    {"$GMExtensionFile":"v1","%Name":"YYExtra.ext","constants":[],"copyToTargets":200,"filename":"YYExtra.ext","final":"","functions":[
         {"$GMExtensionFunction":"","%Name":"IsKitKat","argCount":0,"args":[],"documentation":"","externalName":"IsKitKat","help":"IsKitKat()","hidden":false,"kind":4,"name":"IsKitKat","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"SetVolumeControl","argCount":0,"args":[2,],"documentation":"","externalName":"SetVolumeControl","help":"SetVolumeControl(val)","hidden":false,"kind":4,"name":"SetVolumeControl","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
         {"$GMExtensionFunction":"","%Name":"IsVersionR","argCount":0,"args":[],"documentation":"","externalName":"IsVersionR","help":"IsVersionR()","hidden":false,"kind":4,"name":"IsVersionR","resourceType":"GMExtensionFunction","resourceVersion":"2.0","returnType":2,},
