@@ -193,6 +193,25 @@ function performLangFolderCheck() {
     }
     try {
         fs.cpSync(gameInstallationDirectory + "lang/", langPath, { recursive: true, force: true });
+
+        const expectedCaseFiles = [
+            [ "", "silver.ttf", "Silver.ttf" ],
+            [ "", "noto-sans-cjk-bold.otf", "Noto-Sans-CJK-Bold.otf" ],
+            [ "", "bignamefont_cyrillic.png", "BigNameFont_Cyrillic.png" ],
+            [ "labels", "korean.png", "Korean.png" ],
+            [ "labels", "simplified-chinese.png", "Simplified-Chinese.png" ],
+            [ "labels", "traditional-chinese.png", "Traditional-Chinese.png" ],
+            [ "labels", "japanese.png", "Japanese.png" ]
+        ];
+
+        for (const [ subDir, lowerName, expectedName ] of expectedCaseFiles) {
+            const targetDir = path.join(langPath, subDir);
+            if (!fs.existsSync(targetDir)) continue;
+            const entries = fs.readdirSync(targetDir);
+            if (entries.includes(lowerName)) {
+                fs.renameSync(path.join(targetDir, lowerName), path.join(targetDir, expectedName));
+            }
+        }
     }
     catch (e) {
         console.log("Exception occured while copying localization files. Won't crash.", e.message);
