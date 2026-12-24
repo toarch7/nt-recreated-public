@@ -81,7 +81,12 @@ function scrFire(_wep, _consume_ammo = true) {
 		case wep_revolver:
 		case wep_rusty_revolver:
 		case wep_golden_revolver:
-			snd_play_gun(_is_golden ? sndGoldPistol : sndPistol)
+			if (_wep == wep_rusty_revolver) {
+				snd_play_gun(sndRustyRevolver)
+			}
+			else {
+				snd_play_gun(_is_golden ? sndGoldPistol : sndPistol)
+			}
 			scrBulletShotShellFX(Shell)
 			with scr_projectile_create(x, y, Bullet1, _gunangle, 16) {
 				scr_projectile_spread(4)

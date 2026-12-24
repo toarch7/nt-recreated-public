@@ -36,8 +36,9 @@ if ((scrGameIsDailyRun() && daily_grill) || (scrGameIsWeeklyRun() && weekly_gril
 }
 
 april_fools = (current_day == 1 && current_month == 4)
-xmas = ((current_day >= 25 && current_month == 12) || (current_day <= 7 && current_month == 1))
+xmas = (current_month == 12 || (current_day <= 7 && current_month == 1))
 halloween = (current_day >= 30 && current_month == 10)
-birthday = (current_day == 7 && current_month == 8)
+anniversary = (current_day == 5 && current_month == 12)
+anniversary_mobile = (current_day == 7 && current_month == 8)
 
 if (!april_fools) cgot[Race.BigDog] = false

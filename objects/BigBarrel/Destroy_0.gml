@@ -15,4 +15,4 @@ repeat (14) {
     instance_create(x + orandom(16), y + orandom(16), GroundFlame)
 }
 
-snd_play(sndExplosionXL)
+snd_play(sndExplosionBigBarrel)

@@ -24,6 +24,8 @@ repeat (_count) {
 	_angle += 360 / _count
 }
 
+alarm[0] = 1
+
 if (instance_exists(Player) && scrCrownCheck(Crown.Death)
 	&& (object_index == Explosion || object_index == GreenExplosion)
 ) {
@@ -31,7 +33,3 @@ if (instance_exists(Player) && scrCrownCheck(Crown.Death)
 }
 
 scr_screenshake(7)
-
-if (position_meeting(x, y, Floor)) {
-	if (object_index != SmallExplosion && object_index != PopoExplosion) instance_create(x, y, Scorch)
-}

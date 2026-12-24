@@ -56,7 +56,7 @@ tot_banditkills = save_get_value("data", "tot_banditkills", 0)
 xmas = false
 halloween = false
 april_fools = false
-birthday = false
+anniversary_mobile = false
 
 scrSetViewSize()
 

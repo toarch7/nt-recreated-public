@@ -89,7 +89,7 @@ function scrDrop(_pickup_chance, _weapon_chance) {
         }
     }
 
-    if UberCont.birthday && !_anything_dropped && random(1) <= 0.05 {
+    if UberCont.anniversary_mobile && !_anything_dropped && random(1) <= 0.05 {
         if !global.party_gun_special_drop {
 			scrWeaponPickupCreate(x + orandom(2), y + orandom(2), wep_party_gun, true)
             global.party_gun_special_drop = true

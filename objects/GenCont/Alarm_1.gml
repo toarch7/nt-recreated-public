@@ -93,6 +93,31 @@ else if (GameCont.area == area_mansion) {
 	}
 }
 
+if (GameCont.area == area_vault && GameCont.proto) {
+	var _list = [], _lastarea = GameCont.lastarea
+	
+	with (Floor) {
+		if (object_index == Floor && sprite_index == sprFloor100) {
+			array_push(_list, id)
+		}
+	}
+	
+	_list = array_shuffle(_list)
+	
+	var _index = 0
+	
+	repeat (min(array_length(_list), 4)) {
+		with (array_pop(_list)) {
+			/**/ if (_lastarea == area_desert) sprite_index = sprFloor100Story1
+			else if (_lastarea == area_scrapyards) sprite_index = sprFloor100Story2
+			else if (_lastarea == area_city) sprite_index = sprFloor100Story3
+			else if (_lastarea == area_palace) sprite_index = sprFloor100Story4
+			image_index = (_index ++)
+		}
+	}
+	
+}
+
 with (Wall) {
 	mcr_wall_update_lrwh;
 	visible = place_meeting(x, y + 16, Floor)

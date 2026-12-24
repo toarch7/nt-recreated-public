@@ -1,4 +1,4 @@
-# Generated at Sun Dec 06 2026 18:01:49 GMT+0300 (Moscow Standard Time)
+# Generated at Thu Dec 24 2026 18:30:42 GMT+0300 (Moscow Standard Time)
 #
 # This file excludes all image assets from the repo that are unallowed to be used.
 # The only assets that are present here are the ones exclusive to NTM.
@@ -301,6 +301,7 @@ sndExploGuardianDeadCharge/sndExploGuardianDeadCharge.wav
 sndExploGuardianFire/sndExploGuardianFire.wav
 sndExploGuardianHurt/sndExploGuardianHurt.wav
 sndExplosion/sndExplosion.wav
+sndExplosionBigBarrel/sndExplosionBigBarrel.wav
 sndExplosionCar/sndExplosionCar.wav
 sndExplosionL/sndExplosionL.wav
 sndExplosionS/sndExplosionS.wav
@@ -1068,6 +1069,7 @@ sndRebelUltraB/sndRebelUltraB.ogg
 sndRecGlandProc/sndRecGlandProc.wav
 sndRegurgitate/sndRegurgitate.wav
 sndRestart/sndRestart.wav
+sndReviveChest/sndReviveChest.wav
 sndRhinoFreakDead/sndRhinoFreakDead.wav
 sndRhinoFreakHurt/sndRhinoFreakHurt.wav
 sndRhinoFreakMelee/sndRhinoFreakMelee.wav

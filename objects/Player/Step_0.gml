@@ -140,7 +140,7 @@ if (!roll) {
 }
 else {
 	// rolling
-	var _rollspeed = maxspeed + (1 - scr_skill_get(mut_throne_butt) * 0.5)
+	var _rollspeed = 6 + (scr_skill_get(mut_extra_feet) * 0.5) + scr_skill_get(mut_throne_butt)
 	
 	if (roll) speed = _rollspeed
 	
@@ -166,7 +166,10 @@ else {
 			snd_stop(sndFishTB)
 		}
 		
-		if (KeyCont.moving[index]) motion_add(KeyCont.dir_move[index], 4 * timescale)
+		if (KeyCont.moving[index]) {
+			motion_add_m(
+				KeyCont.dir_move[index], 4 * timescale, _rollspeed)
+		}
 	}
 	else {
 		if (current_frame_active) {
@@ -175,7 +178,7 @@ else {
 		
 		angle += 40 * timescale * right
 		
-		if (abs(angle) >= 540) {
+		if (abs(angle) >= 360) {
 			angle = 0
 			roll = 0
 		}
@@ -757,7 +760,7 @@ if KeyCont.press_horn[index] {
 		scr_screenshake(5)
 		
 		if (!GameCont.underwater) {
-			snd_play(UberCont.birthday ? sndPartyHorn : sndVenuz)
+			snd_play(UberCont.anniversary_mobile ? sndPartyHorn : sndVenuz)
 		}
 		else {
 			snd_play(sndOasisHorn)

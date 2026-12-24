@@ -10,7 +10,7 @@
   "compression":0,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.580063,
+  "duration":0.58006805,
   "exportDir":"",
   "name":"sndRustyRevolver",
   "parent":{

@@ -81,7 +81,7 @@ function scr_create_debug_overlay_views() {
 				scrLanguagesLoad()
 				scrLanguageSet(opt_language)
 			}
-		})
+		}, 400)
 		
 		dbg_button("Dump all sprites", function() {
 			var _dir = game_directory + "exportsprites"
@@ -98,7 +98,17 @@ function scr_create_debug_overlay_views() {
 			
 	            print("Export finished.")
 			}))
-		})
+		}, 400)
+		
+		dbg_button("Clear special date events", function() {
+			with (UberCont) {
+				april_fools = false
+				xmas = false
+				halloween = false
+				anniversary = false
+				anniversary_mobile = false
+			}
+		}, 400)
 		
 	#endregion
 	
