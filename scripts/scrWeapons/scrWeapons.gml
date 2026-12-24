@@ -1254,9 +1254,9 @@ function scrWeapons() {
     wep_sprt[129] = sprUltraPlasmaCannon
     wep_area[129] = -1
     wep_auto[129] = false
-    wep_load[129] = 260 /* TOOD: NTu101: USPC reload TBD */
+    wep_load[129] = 360 /* TOOD: NTu101: USPC reload TBD */
     wep_text[129] = "parody"
-	wep_rads[129] = 1200
+	wep_rads[129] = 540
 
     wep_swap[0] = sndSwapPistol
     wep_swap[1] = sndSwapPistol
