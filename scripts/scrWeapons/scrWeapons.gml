@@ -1411,6 +1411,7 @@ function scrWeapons() {
 	wep_naim[122] = true
 	wep_naim[125] = true
 	wep_naim[111] = true
+	wep_naim[129] = true
 	
 	
 	for(var _weapon_id = 1; _weapon_id <= maxwep; _weapon_id ++) {
