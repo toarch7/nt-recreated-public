@@ -15,6 +15,7 @@ import android.content.Context;
 import android.os.Environment;
 import android.content.ContentResolver;
 import android.view.InputEvent;
+import android.view.InputDevice;
 import android.view.KeyEvent;
 import android.view.View;
 import android.os.AsyncTask;
@@ -55,6 +56,9 @@ public class YYExtra extends ExtensionBase {
 	public double volumeControl = 0.0;
 	Context ctx;
 
+	public YYExtra() {
+	}
+
 	public void onStart() {
 		ctx = RunnerActivity.CurrentActivity.getBaseContext();
 	}
@@ -63,49 +67,66 @@ public class YYExtra extends ExtensionBase {
 		Log.i("yoyo", "Set volume control to " + val);
 		return volumeControl = val;
 	}
+
+	public static boolean doesGamepadKeycodeRequireHandling(int keyCode) {
+		switch (keyCode) {
+			case KeyEvent.KEYCODE_BUTTON_A:
+			case KeyEvent.KEYCODE_BUTTON_B:
+			case KeyEvent.KEYCODE_BUTTON_X:
+			case KeyEvent.KEYCODE_BUTTON_Y:
+			case KeyEvent.KEYCODE_BUTTON_L1:
+			case KeyEvent.KEYCODE_BUTTON_L2:
+			case KeyEvent.KEYCODE_BUTTON_R1:
+			case KeyEvent.KEYCODE_BUTTON_R2:
+			case KeyEvent.KEYCODE_BUTTON_START:
+			case KeyEvent.KEYCODE_BUTTON_SELECT:
+			case KeyEvent.KEYCODE_BUTTON_Z:
+			case KeyEvent.KEYCODE_BUTTON_C:
+				return true;
+		}
+
+		return false;
+	}
 	
 	public boolean onKeyDown( int keyCode, KeyEvent event ) {
-		if (volumeControl < 1.0)
-			return false;
-		
-		String type = "";
-
-		if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-			type = "up";
-		} else if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-			type = "down";
+		if (event.isFromSource(InputDevice.SOURCE_GAMEPAD) && event.getRepeatCount() == 0) {
+			if (doesGamepadKeycodeRequireHandling(keyCode)) return true;
 		}
-		else return false;
+
+		if (volumeControl < 0.5) return false;
+		
+		String type = null;
+		switch (keyCode) {
+			case KeyEvent.KEYCODE_VOLUME_UP: type = "up"; break;
+			case KeyEvent.KEYCODE_VOLUME_DOWN: type = "down"; break;
+			default: return false;
+		}
 		
 		int dsMapIndex = RunnerJNILib.jCreateDsMap(null, null, null);
-		
-		RunnerJNILib.DsMapAddString( dsMapIndex, "type", "volumeButtonPressed" );
-		RunnerJNILib.DsMapAddString( dsMapIndex, "volume", type );
-
+		RunnerJNILib.DsMapAddString(dsMapIndex, "type", "volumeButtonPressed");
+		RunnerJNILib.DsMapAddString(dsMapIndex, "volume", type);
 		RunnerJNILib.CreateAsynEventWithDSMap(dsMapIndex, EVENT_OTHER_SOCIAL);
 
 		return true;
 	}
 	
 	public boolean onKeyUp( int keyCode, KeyEvent event ) {
-		if (volumeControl < 1.0)
-			return false;
-		
-		String type = "";
+		if (event.isFromSource(InputDevice.SOURCE_GAMEPAD) && event.getRepeatCount() == 0) {
+			if (doesGamepadKeycodeRequireHandling(keyCode)) return true;
+		}
 
-		if (keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
-			type = "up";
+		if (volumeControl < 0.5) return false;
+		
+		String type = null;
+		switch (keyCode) {
+			case KeyEvent.KEYCODE_VOLUME_UP: type = "up"; break;
+			case KeyEvent.KEYCODE_VOLUME_DOWN: type = "down"; break;
+			default: return false;
 		}
-		else if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
-			type = "down";
-		}
-		else return false;
 		
 		int dsMapIndex = RunnerJNILib.jCreateDsMap(null, null, null);
-		
-		RunnerJNILib.DsMapAddString( dsMapIndex, "type", "volumeButtonReleased" );
-		RunnerJNILib.DsMapAddString( dsMapIndex, "volume", type );
-
+		RunnerJNILib.DsMapAddString(dsMapIndex, "type", "volumeButtonReleased");
+		RunnerJNILib.DsMapAddString(dsMapIndex, "volume", type);
 		RunnerJNILib.CreateAsynEventWithDSMap(dsMapIndex, EVENT_OTHER_SOCIAL);
 
 		return true;
@@ -139,12 +160,14 @@ public class YYExtra extends ExtensionBase {
 			if (Environment.isExternalStorageManager())
 				return 1.0;
 		}
-		else {
-			int result = ContextCompat.checkSelfPermission(ctx, "READ_EXTERNAL_STORAGE");
-			int result1 = ContextCompat.checkSelfPermission(ctx, "WRITE_EXTERNAL_STORAGE");
 
-			if (result == PackageManager.PERMISSION_GRANTED && result1 == PackageManager.PERMISSION_GRANTED)
-				return 1.0;
+		int resultRead = ContextCompat.checkSelfPermission(ctx, "READ_EXTERNAL_STORAGE");
+		int resultWrite = ContextCompat.checkSelfPermission(ctx, "WRITE_EXTERNAL_STORAGE");
+
+		if (resultRead == PackageManager.PERMISSION_GRANTED
+			&& resultWrite == PackageManager.PERMISSION_GRANTED
+		) {
+			return 1.0;
 		}
 
 		return 0.0;
@@ -156,7 +179,6 @@ public class YYExtra extends ExtensionBase {
 				Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
 				intent.addCategory("android.intent.category.DEFAULT");
 				intent.setData(Uri.parse(String.format("package:%s", ctx.getPackageName())));
-
 				RunnerActivity.CurrentActivity.startActivityForResult(intent, 2296);
 			}
 			catch (Exception e) {
@@ -214,7 +236,6 @@ public class YYExtra extends ExtensionBase {
 		intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
 		intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
-
 		RunnerActivity.CurrentActivity.startActivityForResult(intent, 48);
 
 		return 0.0;
@@ -226,10 +247,6 @@ public class YYExtra extends ExtensionBase {
 		return 0.0;
 	}
 
-
-
-
-
 	public double ResourcepackInstall(String path, String dest) {
 		YYExtra.unzipFirstEntry = "";
 		UnzipTask unzipTask = new UnzipTask();
@@ -239,7 +256,6 @@ public class YYExtra extends ExtensionBase {
 	}
 
 	public static void resourcepackFinish(String dest) {
-		//
 	}
 
 	public static Boolean unzipFile(String zipFilePath, String destinationFolderPath, Boolean recusive) {
