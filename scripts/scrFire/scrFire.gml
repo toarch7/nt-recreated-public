@@ -19,20 +19,24 @@ function scrFire(_wep, _consume_ammo = true) {
 		_accuracy = accuracy
 	
 	// Steroids TB
-    if race == Race.Steroids && scr_skill_get(mut_throne_butt) && _weapon_type != Ammo.None {
-		var _cost = scr_weapon_get_cost(_wep),
-			_amount = scrAmmoGetPickupAmount(_wep)
+    if (race == Race.Steroids && scr_skill_get(mut_throne_butt) && _weapon_type != Ammo.None) {
+		var _cost = scr_weapon_get_cost(bwep),
+			_bweapon_type = scr_weapon_get_type(bwep)
 		
-		if (random(_amount) < _cost) && ((random(2) < 1 || !bcan_shoot) && random(3) < 2) {
-			scrPlayerGiveAmmo(id, _weapon_type, ceil(_amount * 0.5), true)
+		if (_bweapon_type != Ammo.None) {
+			var _amount = scrAmmoGetPickupAmount(_bweapon_type)
+			
+			if (random(_amount) < _cost && (random(2) < 1 || (!bcan_shoot && random(3) < 2))) {
+				scrPlayerGiveAmmo(id, _bweapon_type, ceil(_amount * 0.5), true)
+			}
 		}
     }
 	
 	// Laser brain lightning FX
-    if scr_weapon_get_type(_wep) == Ammo.Energy && scr_skill_get(mut_laser_brain) {
+    if (scr_weapon_get_type(_wep) == Ammo.Energy && scr_skill_get(mut_laser_brain)) {
 		var _count = scr_weapon_get_cost(_wep)
 		
-        repeat _count {
+        repeat (_count) {
             with instance_create(x, y, LaserBrain) {
                 image_speed = 0.4 - random(0.1)
                 image_angle = random_angle

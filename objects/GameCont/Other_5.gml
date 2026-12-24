@@ -163,6 +163,7 @@ if (loops >= 2 && !UberCont.hardgot && !scrGameIsCustomMode()) {
 		loc("Unlock:Hardmode:2", "@sFOR REACHING LOOP 2"))
 	
     scrAchievementUnlock(Achievement.GO_HARD)
+	
     UberCont.hardgot = true
 	scrSave()
 }

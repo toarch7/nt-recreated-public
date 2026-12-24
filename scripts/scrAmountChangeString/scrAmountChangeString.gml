@@ -1,7 +1,4 @@
 function scrAmountChangeString(_amount) {
-	if _amount >= 0 {
-		return $"+{abs(_amount)}"
-	}
-	
-	return $"-{abs(_amount)}"
+	gml_pragma("forceinline")
+	return (_amount >= 0 ? $"+{_amount}" : string(_amount))
 }
