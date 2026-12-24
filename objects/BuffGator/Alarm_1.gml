@@ -1,41 +1,31 @@
-alarm[1] = 30 + random(10)
+alarm[1] = 10 + random(10)
+
 scrTarget()
-if instance_exists(target) {
-    if collision_line(x, y, target.x, target.y, Wall, 0, 0) < 0 {
-        if point_distance(target.x, target.y, x, y) > 48 and point_distance(target.x, target.y, x, y) < 128 {
-            if random(3) < 1 {
-                alarm[2] = 15
-                gunangle = mcr_target_direction
-                instance_create(x, y - 16, HitWarning)
-            } else {
-                direction = mcr_target_direction + random(180) - 90
-                speed = 0.4
-                walk = 10 + random(10)
-                gunangle = mcr_target_direction
-            }
 
-        } else {
-            direction = point_direction(target.x, target.y, x, y) + random(20) - 10
-            speed = 0.4
-            walk = 40 + random(10)
-            gunangle = mcr_target_direction
-        }
-
-        if target.x < x right = -1
-        else if target.x > x right = 1
-    } else if random(4) < 1 {
-        motion_add(random_angle, 0.4)
-        walk = 20 + random(10)
-        alarm[1] = walk + 10 + random(30)
-        gunangle = direction
-        if hspeed > 0 right = 1
-        else if hspeed < 0 right = -1
-    }
-} else if random(10) < 1 {
-    motion_add(random_angle, 0.4)
-    walk = 20 + random(10)
-    alarm[1] = walk + 10 + random(30)
-    gunangle = direction
-    if hspeed > 0 right = 1
-    else if hspeed < 0 right = -1
+if (!instance_exists(target)) {
+	if (random(10) < 1) {
+	    motion_add(random_angle, 0.4)
+	    walk = 20 + random(10)
+	    alarm[1] = walk + 10 + random(30)
+	    gunangle = direction
+		scrRight(true)
+	}
+	
+	exit
 }
+
+if (scrTargetIsVisible(target, 160) && random(2) < 1) {
+    alarm[2] = 10
+	alarm[1] = 40 + irandom(5)
+    gunangle = mcr_target_direction
+    instance_create(x, y, AssassinNotice)
+	walk = 0
+}
+else if (random(3) < 1) {
+    direction = random_angle
+    speed = 0.4
+    walk = 40 + random(10)
+    gunangle = mcr_target_direction
+}
+
+scrRight(true)
