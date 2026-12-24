@@ -140,7 +140,7 @@ if (!roll) {
 }
 else {
 	// rolling
-	var _rollspeed = 6 + (scr_skill_get(mut_extra_feet) * 0.5) + scr_skill_get(mut_throne_butt)
+	var _rollspeed = maxspeed
 	
 	if (roll) speed = _rollspeed
 	
