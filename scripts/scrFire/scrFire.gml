@@ -71,7 +71,10 @@ function scrFire(_wep, _consume_ammo = true) {
 	}
 	
 	if (!_is_melee) {
-		if (scr_weapon_get_type(_wep) != Ammo.None && wep != wep_jackhammer) {
+		if (scr_weapon_get_type(_wep) != Ammo.None
+			&& wep != wep_jackhammer && wep != wep_energy_sword
+			&& wep != wep_energy_hammer && wep != wep_energy_screwdriver
+		) {
 			GameCont.hasfiredshots = true
 		}
 	}
