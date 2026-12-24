@@ -155,9 +155,13 @@ if scrGameIsHardmode() && _race == Race.Chicken && area == area_sewers {
     scrRaceUnlockSkin(Race.Chicken, SkinLetter.B)
 }
 
-if loops >= 2 && !UberCont.hardgot {
+if (loops >= 2 && !UberCont.hardgot && !scrGameIsCustomMode()) {
     save_set_value("etc", "hard", true)
-    scrShowUnlockPopup("@wHARDMODE UNLOCKED@s#FOR REACHING LOOP 2")
+	
+	scrShowUnlockPopup(
+		loc("Unlock:Hardmode:1", "@wHARD MODE UNLOCKED"),
+		loc("Unlock:Hardmode:2", "@sFOR REACHING LOOP 2"))
+	
     scrAchievementUnlock(Achievement.GO_HARD)
     UberCont.hardgot = true
 	scrSave()

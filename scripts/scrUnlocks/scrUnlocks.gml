@@ -70,7 +70,7 @@ function scrUnlocksArea() {
 	
     if instance_exists(SitDown) scrUnlocksCharacterStats()
 	
-	if _loops >= 3 && !UberCont.opt_cheats {
+	if (_loops >= 3 && !UberCont.opt_cheats && !scrGameIsCustomMode()) {
 		UberCont.opt_cheats = true
 		save_set_value("cheats", "unlocked", true)
 		/// @loc:token [R:Unlock] Cheats "@wCHEATS UNLOCKED#@sCHECK OUT THE MAIN MENU SETTINGS!"
@@ -168,9 +168,7 @@ function scrUnlocksCharacterStats() {
 			}
 		}
 		
-		if hardgot {
-			scrAchievementUnlock(Achievement.GO_HARD)
-		}
+		if (hardgot) scrAchievementUnlock(Achievement.GO_HARD)
 	}
 }
 
