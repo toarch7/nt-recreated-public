@@ -62,8 +62,6 @@ function Resourcepack(_name) constructor {
 	
 	/// @function load_resourcepackbrowser_data_from_struct
 	static load_resourcepackbrowser_data_from_struct = function(_struct) {
-		print("loadin bro", json_stringify(_struct, true))
-		
 		full_name = _struct[$ "full_name"] ?? full_name
 		owner = _struct[$ "owner"] ?? owner
 		created = _struct[$ "created"] ?? created

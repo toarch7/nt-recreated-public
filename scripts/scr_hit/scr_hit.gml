@@ -28,7 +28,10 @@ function scr_hit(_instance, _amount, _hitid = HitId.None) {
 		
 		if (sprite_index != spr_hurt) {
 			sprite_index = spr_hurt
-			snd_play_hit(snd_hurt, 0.2)
+			
+			if (image_index > image_speed) {
+				snd_play_hit(snd_hurt, 0.2)
+			}
 		}
 		
 		image_index = 0
