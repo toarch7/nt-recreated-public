@@ -1,4 +1,4 @@
-#macro debug_hitid_testing true
+#macro debug_hitid_testing false
 
 /// @function scr_hit
 /// @param instance
@@ -26,10 +26,12 @@ function scr_hit(_instance, _amount, _hitid = HitId.None) {
 			hp -= _amount
 		}
 		
-		sprite_index = spr_hurt
-		image_index = 0
+		if (sprite_index != spr_hurt) {
+			sprite_index = spr_hurt
+			snd_play_hit(snd_hurt, 0.2)
+		}
 		
-		snd_play_hit(snd_hurt, 0.2)
+		image_index = 0
 		
 		if (debug_hitid_testing) {
 			if (instance_exists(other) && instance_is(self, Player)) {
