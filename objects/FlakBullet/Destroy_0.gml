@@ -1,4 +1,4 @@
-scrBulletHitFX(sprFlakHit)
+event_inherited()
 
 repeat (16) {
     scr_projectile_create(x, y, Bullet2, random_angle, [ 8, 16 ])
