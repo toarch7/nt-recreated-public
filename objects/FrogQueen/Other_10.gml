@@ -1,38 +1,44 @@
 event_inherited()
 
-if hspeed > 0 {
-    right = 1
-} else if hspeed < 0 {
-    right = -1
+if (hspeed != 0) right = sign(hspeed)
+
+var _maxspeed = 1.5 + GameCont.loops * 0.5
+
+if (sprite_index == spr_fire) {
+	if ((image_index + image_speed * timescale) >= (sprite_get_number(sprite_index) - 1)) {
+		sprite_index = spr_idle
+	}
+	else {
+		_maxspeed = 0
+		walk = 0
+	}
 }
 
-if speed > 1.5 + GameCont.loops / 2 {
-    speed = 1.5 + GameCont.loops / 2
-}
+if (speed > _maxspeed) speed = _maxspeed
 
-if walk {
-    if sprite_index != spr_hurt {
+if (walk) {
+    if (sprite_index != spr_hurt) {
         motion_add(direction, 0.6)
     }
 
-    walk--
+    walk -= timescale
 }
 
-if hp < max_hp / 2 && !sndhalfhp {
+if (!sndhalfhp && hp < max_hp * 0.5) {
     snd_play(sndBallMamaHalfHP)
-    sndhalfhp = 1
+    sndhalfhp = true
 }
 
-if hp < max_hp / 4 && sndlowhp {
+if (!sndlowhp && hp < max_hp * 0.25) {
     snd_play(sndBallMamaLowHP)
-    sndlowhp = 1
+    sndlowhp = true
 }
 
-if !instance_exists(Player) && !sndtaunt {
-    if tauntdelay > 50 {
+if (!instance_exists(Player) && !sndtaunt) {
+    if (tauntdelay > 50) {
         snd_play(sndBallMamaTaunt)
-        sndtaunt = 1
+        sndtaunt = true
     }
 
-    tauntdelay++
+    tauntdelay += timescale
 }
