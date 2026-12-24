@@ -15,12 +15,9 @@ function scrEnemyApplyCreationEffects() {
 		}
 	}
 	
-	if scr_skill_get(mut_scarier_face) {
-		hp = floor(hp * 0.8)
-		
-		if max_hp > hp {
-			max_hp = hp
-		}
+	if (scr_skill_get(mut_scarier_face)) {
+		hp = max(1, floor(hp * 0.8))
+		if (max_hp > hp) max_hp = hp
 	}
 	
 	if UberCont.hardmode {
