@@ -99,7 +99,7 @@ const parseProjectFile = () => {
     return parseYY(yypContents);
 };
 const locateSteamLibrary = (theRest) => {
-    let libraryfoldersPath = null;
+    const libraryfoldersPaths = [];
 
     if (process.platform == "win32") {
         const driveLetters = [ "C", "D", "E", "F" ];
@@ -107,25 +107,37 @@ const locateSteamLibrary = (theRest) => {
             let testPath = driveLetter + ":\\Program Files (x86)\\Steam\\steamapps\\libraryfolders.vdf";
             
             if (fs.existsSync(testPath)) {
-                libraryfoldersPath = testPath;
-                break;
+                libraryfoldersPaths.push(testPath);
             }
         }
     }
     else if (process.platform == "linux") {
-        libraryfoldersPath = path.join(process.env.HOME, '.local', 'share', 'Steam', 'steamapps', 'libraryfolders.vdf');
+        const home = process.env.HOME || "";
+        const candidates = [
+            path.join(home, ".local", "share", "Steam", "steamapps", "libraryfolders.vdf"),
+            path.join(home, ".steam", "steam", "steamapps", "libraryfolders.vdf"),
+            path.join(home, ".steam", "debian-installation", "steamapps", "libraryfolders.vdf"),
+            path.join(home, ".var", "app", "com.valvesoftware.Steam", ".local", "share", "Steam", "steamapps", "libraryfolders.vdf"),
+            path.join(home, "snap", "steam", "common", ".local", "share", "Steam", "steamapps", "libraryfolders.vdf")
+        ];
+        for(let testPath of candidates) {
+            if (fs.existsSync(testPath)) {
+                libraryfoldersPaths.push(testPath);
+            }
+        }
     }
     else assert.ok(false, "Unsupported platform: " + process.platform);
 
-    assert.ok(libraryfoldersPath !== null);
-    const libraryfoldersContents = fs.readFileSync(libraryfoldersPath, "utf-8").split("\n");
+    for(const libraryfoldersPath of libraryfoldersPaths) {
+        const libraryfoldersContents = fs.readFileSync(libraryfoldersPath, "utf-8").split("\n");
 
-    for(const line of libraryfoldersContents) {
-        const parts = line.split("\t").filter(s => s.length);
-        if (parts[0] == "\"path\"") {
-            const steamPath = parts[1].slice(1, parts[1].length - 1);
-            const filePath = steamPath + path.sep + theRest;
-            if (fs.existsSync(filePath)) return filePath;
+        for(const line of libraryfoldersContents) {
+            const parts = line.split("\t").filter(s => s.length);
+            if (parts[0] == "\"path\"") {
+                const steamPath = parts[1].slice(1, parts[1].length - 1);
+                const filePath = path.join(steamPath, theRest);
+                if (fs.existsSync(filePath)) return filePath;
+            }
         }
     }
 

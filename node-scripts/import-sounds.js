@@ -96,6 +96,14 @@ function processSoundImport(doExtractSounds) {
 
     const ignoredSounds = [ "sndMutRecycleGland2", "sndPlantPower" ];
 
+    function resolveExternalSoundPath(soundPath) {
+        const directPath = gameInstallationDirectory + soundPath;
+        if (fs.existsSync(directPath)) return directPath;
+        const lowerPath = gameInstallationDirectory + soundPath.toLowerCase();
+        if (fs.existsSync(lowerPath)) return lowerPath;
+        return null;
+    }
+
     // perform import
     for(let soundIndex = 0; soundIndex < soundCount; ++soundIndex) {
         // not-so-fancy progress bar
@@ -111,15 +119,9 @@ function processSoundImport(doExtractSounds) {
         }
 
         const soundInfo = soundInformation[soundIndex];
-
-        // hardcoded to skip extraction of techical audiogroups
-        // u101 introduces separate audiogroups for ambient and music assets
-        // to accomodate for SFX slider. NTM will handle it similarly regardless
-        // if these audiogroups get parsed or not
-        // this is still a potential footgun, though
-        if (soundInfo.audiogroupId != AUDIOGROUP_DEFAULT) continue;
-        
         const isExternal = !((soundInfo.flags & AUDIO_FLAG_IS_EMBEDDED) || (soundInfo.flags & AUDIO_FLAG_IS_COMPRESSED));
+        if (!isExternal && soundInfo.audiogroupId != AUDIOGROUP_DEFAULT) continue;
+
         const soundName = soundInfo.name;
         let soundFileName, bufferInfo;
 
@@ -140,8 +142,8 @@ function processSoundImport(doExtractSounds) {
             if (!fs.existsSync("dumped_sounds")) fs.mkdirSync("dumped_sounds");
 
             if (isExternal) {
-                const externalSoundPath = gameInstallationDirectory + soundInfo.soundPath;
-                assert.ok(fs.existsSync(externalSoundPath), "Couldn't find external sound file" + externalSoundPath);
+                const externalSoundPath = resolveExternalSoundPath(soundInfo.soundPath);
+                assert.ok(externalSoundPath !== null, "Couldn't find external sound file " + gameInstallationDirectory + soundInfo.soundPath);
                 fs.copyFileSync(externalSoundPath, "dumped_sounds/" + soundFileName);
             }
             else {
@@ -195,17 +197,9 @@ function processSoundImport(doExtractSounds) {
             
             // copy the files from the game
             if (isExternal) {
-                const externalSoundPath = gameInstallationDirectory + soundInfo.soundPath;
-                const externalSoundPathLower = gameInstallationDirectory + soundInfo.soundPath.toLowerCase();
-
-                if (fs.existsSync(externalSoundPath)) {
-                    fs.copyFileSync(externalSoundPath, importingTo);
-                }
-                else if (fs.existsSync(externalSoundPathLower)) {
-                    fs.copyFileSync(externalSoundPathLower, importingTo);
-                }
-                else assert.ok(false, "Couldn't find external sound file" + externalSoundPath + ". Flags: " + soundInfo.flags);
-                
+                const externalSoundPath = resolveExternalSoundPath(soundInfo.soundPath);
+                assert.ok(externalSoundPath !== null, "Couldn't find external sound file " + gameInstallationDirectory + soundInfo.soundPath + ". Flags: " + soundInfo.flags);
+                fs.copyFileSync(externalSoundPath, importingTo);
                 continue;
             }
 
