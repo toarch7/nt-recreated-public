@@ -17,7 +17,7 @@ var player = instance_nearest(x, y, Player)
 
 if dir == 1 {
     if !elite {
-        repeat(2) {
+        repeat(2 + GameCont.loops) {
             with instance_create(x + random(4) - 2, y + random(4) - 2, Grunt) {
                 if instance_exists(player) {
                     motion_add(point_direction(x, y, player.x, player.y) + random(90) - 45, 4)
