@@ -1,5 +1,6 @@
-if instance_number(object_index) > 1 {
-    instance_destroy(id, false) exit
+if (instance_number(object_index) > 1) {
+    instance_destroy(id, false)
+	exit
 }
 
 scrAmmoInit()
@@ -81,7 +82,7 @@ scrCrowns()
 scrSkills()
 scrUltras()
 
-if scrGameIsHardmode() {
+if (scrGameIsHardmode()) {
 	hard = 13
     loops ++
 }
@@ -99,4 +100,11 @@ persistentweps = undefined
 // set tip as seen on new run
 if (save_get_value("etc", "saving_tip", 0) == -1) {
     save_set_value("etc", "saving_tip", 1)
+}
+
+if (!scrGameIsCustomMode()) {
+    with (UberCont) {
+		protowep = save_get_value("etc", "protowep", wep_rusty_revolver)
+		protocurse = false
+	}
 }
