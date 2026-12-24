@@ -14,7 +14,7 @@ if (hammerhead && hammering > 6) {
 if (hammerhead) hammering += timescale * 2
 
 if !roll && race != Race.Frog {
-	var _iteration = 0, _px = x, _py = y;
+	var _iteration = 0, _px = x, _py = y, _wall = other.id;
 	
 	if (instance_exists(Floor)) while (place_meeting(x, y, Wall)) {
 		if ((++_iteration) > 100) {
@@ -38,6 +38,7 @@ if !roll && race != Race.Frog {
 		with (Floor) {
 			var _distance = point_distance(bbox_center_x, bbox_center_y, _wx, _wy)
 			if (_distance < _distance_max) {
+				if (place_meeting(x, y, _wall)) continue
 				_distance_max = _distance
 				_fx = bbox_center_x
 				_fy = bbox_center_y
