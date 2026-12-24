@@ -3,7 +3,7 @@
 /// @param impulse=0
 /// @param duration_min=0
 /// @param duration_max=duration_min
-function scrWalk(_direction, _impulse = 0, _duration_min, _duration_max = _duration_min) {
+function scrWalk(_direction, _impulse = 0, _duration_min=0, _duration_max = _duration_min) {
 	if (_impulse == 0) {
 		direction = _direction
 	}

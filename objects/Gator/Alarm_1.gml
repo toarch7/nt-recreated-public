@@ -6,7 +6,7 @@ if instance_exists(target) {
             if random(3) < 1 {
                 alarm[2] = 10
                 gunangle = mcr_target_direction
-                instance_create(x, y - 16, HitWarning)
+                instance_create(x, y, AssassinNotice)
             } else {
                 direction = mcr_target_direction + random(180) - 90
                 speed = 0.4

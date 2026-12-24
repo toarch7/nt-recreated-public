@@ -31,15 +31,6 @@ function scr_hit(_instance, _amount, _hitid = HitId.None) {
 		
 		snd_play_hit(snd_hurt, 0.2)
 		
-		if (global.__debug_health) {
-			if (is_array(_hitid) || _hitid >= 0) {
-				print(real(id), object_get_name(object_index), $"{hp}/{max_hp}", "was hit by", _amount, "from", scrDeathCauseGetName(_hitid), $"({object_get_name(other.object_index)})")
-			}
-			else {
-				print(real(id), object_get_name(object_index), $"{hp}/{max_hp}", "was hit by", _amount, "from", _hitid, $"({object_get_name(other.object_index)})")
-			}
-		}
-		
 		if (debug_hitid_testing) {
 			if (instance_exists(other) && instance_is(self, Player)) {
 				var _object = object_get_name(other.object_index),

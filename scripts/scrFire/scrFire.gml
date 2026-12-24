@@ -188,7 +188,7 @@ function scrFire(_wep, _consume_ammo = true) {
 		case wep_minigun:
 			snd_play_gun(sndMinigun)
 			scrBulletShotShellFX(Shell, 40)
-			scr_weapon_post(_gunangle, 7, 4, 4, 0.6)
+			scr_weapon_post(_gunangle, 7, 4, 4, 0.4)
 			with scr_projectile_create(x, y, Bullet1, _gunangle, 16) {
 				scr_projectile_spread(13)
 			}

@@ -7,7 +7,7 @@ walk = 0
 scrTarget()
 
 if (instance_exists(target)) {
-	var _vision = collision_line(x, y, target.x, target.y, Wall, 0, 0)
+	var _vision = (!collision_line(x, y, target.x, target.y, Wall, 0, 0))
 	
     if (!_vision) {
         direction = ((mcr_target_direction + random(20)) - 10)

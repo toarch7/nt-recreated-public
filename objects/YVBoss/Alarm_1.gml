@@ -30,7 +30,7 @@ if (scrTargetIsVisible(target)) {
 	// Blast
 	if (_distance <= 64 && wep != wep_golden_shotgun && (target.speed < 1 || random(2) < 1)) {
 		self.change_weapon(wep_golden_shotgun)
-		instance_create(x, y, HitWarning)
+		instance_create(x, y, AssassinNotice)
 		ammo = 1
 		
 		alarm[4] = irandom_range(30, 40)

@@ -10,7 +10,7 @@ if instance_exists(target) {
             gunangle = mcr_target_direction
 
             alarm[2] = 10
-            instance_create(x, y - 16, HitWarning)
+            instance_create(x, y, AssassinNotice)
             alarm[1] = 50 + random(6)
         } else {
             direction = point_direction(target.x, target.y, x, y) + random(20) - 10

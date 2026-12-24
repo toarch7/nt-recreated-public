@@ -162,7 +162,7 @@ function scrPowers() {
 					}
 				}
 				
-				motion_add_m(gunangle + 180, 8)
+				motion_add_m(gunangle + 180, 4)
 				snd_play(_tb ? sndPopPopUpg : sndPopPop)
 				repeat (_count) scrFire(wep, true)
 				if (speed > 14) speed = 14

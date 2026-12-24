@@ -1,11 +1,6 @@
-function scrRight(check_gunangle) {
-    if check_gunangle {
-        if gunangle > 270 or (gunangle > 0 && gunangle < 90) right = 1
-        else right = -1
-
-        return
-    }
-
-    if hspeed > 0 right = 1
-    else right = -1
+function scrRight(_check_gunangle) {
+	gml_pragma("forceinline")
+    right = ((_check_gunangle)
+		? ((gunangle > 270 || (gunangle > 0 && gunangle < 90)) ? 1 : -1)
+		: (hspeed == 0 ? right : sign(hspeed)));
 }

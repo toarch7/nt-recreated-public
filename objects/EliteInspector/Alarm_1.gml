@@ -23,7 +23,7 @@ if instance_exists(target) {
         if random(3) < 2 && freeze > 40 && point_distance(x, y, target.x, target.y) < 64 {
             alarm[2] = 5
             alarm[1] += 5
-            instance_create(x, y, HitWarning)
+            instance_create(x, y, AssassinNotice)
             snd_play_hit_big(sndEliteInspectorAlarmed, 0.2)
             walk = 0
         } else {
