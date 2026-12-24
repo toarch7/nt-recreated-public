@@ -12,34 +12,33 @@ random_set_seed(mutseed[_index] + GameCont.wasskeleton * 10203)
 wave = 0
 view_xview = 0
 view_yview = 0
-placeonpatience = 0
+placeonpatience = false
 splatimg = 0
 
-if GameCont.patiencepick {
-	random_set_seed(global.seed + 200513)
+if (GameCont.patiencepick) {
+	var _patience_seed = (global.seed * 200513) % 0x7fffffff
+	random_set_seed(_patience_seed)
 	GameCont.patiencepick = false
-	placeonpatience = 1
+	placeonpatience = true
 }
 
-if GameCont.codpick {
-	random_set_seed(global.seed + 808081)
+if (GameCont.codpick) {
+	var _cod_seed = (global.seed * 808081) % 0x7fffffff
+	random_set_seed(_cod_seed)
 	GameCont.codpick = false
 }
 
-if GameCont.area == area_jungle && GameCont.skillpoints == 1 {
-	global.seed += 15013
-	for(i = 0; i <= RNGStates.NUM_RNG_STATES; i ++) {
-		global.rng_state[i] = global.seed
-	}
-	random_set_seed(global.seed)
+if (GameCont.area == area_jungle && GameCont.skillpoints == 1) {
+	var _jungle_seed = (global.seed * 15013) % 0x7fffffff
+	random_set_seed(_jungle_seed)
 }
 
-if GameCont.crownpoints > 0 {
+if (GameCont.crownpoints > 0) {
 	scrCrowns()
 	
 	var _crowns = [ crwn_none ]
 	
-	if !GameCont.loops {
+	if (!GameCont.loops) {
 		array_push(_crowns, crwn_life, crwn_guns, crwn_haste, crwn_destiny, crwn_curses, crwn_risk)
 	}
 	else {
