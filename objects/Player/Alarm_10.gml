@@ -2,10 +2,12 @@ alarm[10] = 30
 
 scrUnlocksPlayerEquipment(id)
 
-if scr_player_ultra_get(id, Race.Horror, UltraSkill.Anomaly) && !instance_exists(GenCont) && !instance_exists(Portal) {
+if (scr_player_ultra_get(id, Race.Horror, UltraSkill.Anomaly)
+	&& !instance_exists(GenCont) && !scr_check_enemies() && !instance_exists(Portal)
+) {
     var _enemy_hp = 0
-		
-    with enemy {
+	
+    with (enemy) {
 	    if (object_index != Van) {
 			_enemy_hp += hp
 			if (_enemy_hp > 150) break
