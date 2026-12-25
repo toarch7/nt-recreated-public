@@ -3,7 +3,7 @@ alarm[10] = 30
 scrUnlocksPlayerEquipment(id)
 
 if (scr_player_ultra_get(id, Race.Horror, UltraSkill.Anomaly)
-	&& !instance_exists(GenCont) && !scr_check_enemies() && !instance_exists(Portal)
+	&& !instance_exists(GenCont) && scr_check_enemies() && !instance_exists(Portal)
 ) {
     var _enemy_hp = 0
 	

@@ -14,13 +14,21 @@ if instance_exists(Cinematic) {
 
         draw_sprite(playersprite, drawframe, x, y)
 
-        if scr_skill_get(27) && !instance_exists(StrongSpiritRefill) && player.spirit {
-            var _y = y - 2 + sin(player.spirit_anim)
-            draw_sprite(sprStrongSpirit, player.spirit_index, x + 1, _y)
-
-            gpu_set_blendmode(bm_add)
-            draw_sprite(sprStrongSpirit, player.spirit_index, x + 1, _y)
-            gpu_set_blendmode(bm_normal)
+        if (scr_skill_get(mut_strong_spirit)
+			&& !instance_exists(StrongSpiritRefill) && player.spirit
+		) {
+			var _y = y - 2 + sin(spirit_anim)
+			
+            if (!(spirit && spirit_index == 0)) {
+				draw_sprite(sprStrongSpirit, spirit_index, x, _y - 8)
+				
+				gpu_set_blendmode(bm_add)
+				draw_sprite(sprStrongSpirit, spirit_index, x, _y - 8)
+				gpu_set_blendmode(bm_normal)
+			}
+			else {
+				draw_sprite(sprHalo, 0, x, _y)
+			}
         }
 
         with GammaGuts {

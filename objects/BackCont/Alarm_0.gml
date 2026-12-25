@@ -26,7 +26,7 @@ if (area == area_city || UberCont.xmas) {
 	
 	with (Player) {
 		if (!(race == Race.Robot || race == Race.Plant)
-			&& (random(50) < 1 || (scr_skill_get(mut_stress) && hp < max_hp && random(max_hp + 2) > 1))
+			&& (random(50) < (1 + (scr_skill_get(mut_stress) ? clamp(hp / max_hp, 0, 1) * 2 : 0)))
 		) {
 			with (instance_create(x, y, Breath)) {
                 image_xscale = other.right

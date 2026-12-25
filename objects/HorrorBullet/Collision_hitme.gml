@@ -1,10 +1,9 @@
-if other.object_index == ProtoStatue {
-    with instance_create(x, y, Rad) {
-		motion_add(other.direction, other.speed)
-	}
-	
+if (instance_is(other, ProtoStatue)) {
+    instance_create(x, y, Rad)
     instance_destroy()
+	exit
 }
-else if scr_projectile_generic_hit(true, false) {
+
+if (scr_projectile_generic_hit(true, false)) {
 	with (other) raddrop ++
 }

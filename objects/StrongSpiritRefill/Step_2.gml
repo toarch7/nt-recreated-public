@@ -3,5 +3,5 @@ if lockstep_stop
 
 if instance_exists(creator) {
     x = creator.x
-    y = creator.y
+    y = creator.y - 12
 }

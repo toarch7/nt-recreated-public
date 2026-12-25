@@ -3275,6 +3275,7 @@
     {"name":"sprGunGunFire","order":26,"path":"sprites/sprGunGunFire/sprGunGunFire.yy",},
     {"name":"sprGunWarrant","order":25,"path":"sprites/sprGunWarrant/sprGunWarrant.yy",},
     {"name":"sprGunWarrantDisappear","order":27,"path":"sprites/sprGunWarrantDisappear/sprGunWarrantDisappear.yy",},
+    {"name":"sprHalo","order":31,"path":"sprites/sprHalo/sprHalo.yy",},
     {"name":"sprHammer","order":4,"path":"sprites/sprHammer/sprHammer.yy",},
     {"name":"sprHammerHead","order":30,"path":"sprites/sprHammerHead/sprHammerHead.yy",},
     {"name":"sprHammerHeadNear","order":24,"path":"sprites/sprHammerHeadNear/sprHammerHeadNear.yy",},

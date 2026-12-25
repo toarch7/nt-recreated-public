@@ -59,12 +59,18 @@ draw_sprite(sprite_index, -1, x, y)
 
 with Player if (visible) {
     if scr_skill_get(mut_strong_spirit) && !instance_exists(StrongSpiritRefill) && (spirit || spirit_index < 8) {
-        var _y = y - 2 + sin(spirit_anim)
-        draw_sprite(sprStrongSpirit, spirit_index, x, _y)
+		var _y = y - 2 + sin(spirit_anim)
+        
+		if (!(spirit && spirit_index == 0)) {
+			draw_sprite(sprStrongSpirit, spirit_index, x, _y - 8)
 
-        gpu_set_blendmode(bm_add)
-        draw_sprite(sprStrongSpirit, spirit_index, x, _y)
-        gpu_set_blendmode(bm_normal)
+			gpu_set_blendmode(bm_add)
+			draw_sprite(sprStrongSpirit, spirit_index, x, _y - 8)
+			gpu_set_blendmode(bm_normal)
+		}
+		else {
+			draw_sprite(sprHalo, 0, x, _y)
+		}
     }
 
     if (hammerhead && hammering) {
